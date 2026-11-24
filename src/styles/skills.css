@@ -1,0 +1,78 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-category {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-alt);
+}
+
+.skill-category__title {
+  margin-bottom: 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-on-dark);
+}
+
+.skill-category__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  transition:
+    transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+/* Hauteur fixe : les logos larges (PHP, MySQL) gardent leurs proportions. */
+.skill-card__icon {
+  height: 2rem;
+  width: auto;
+  max-width: 3.5rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.skill-card__name {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.skill-card__badge {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--color-accent-soft);
+}
+
+@media (max-width: 900px) {
+  .skills__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .skill-category__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,107 @@
+.about__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.about__text .section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.about__role {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-accent-strong);
+}
+
+.about__paragraph {
+  max-width: 38rem;
+  color: var(--color-muted-on-light);
+  font-size: var(--text-lg);
+}
+
+.about__paragraph + .about__paragraph {
+  margin-top: 1rem;
+}
+
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  transition:
+    transform var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text-on-light);
+}
+
+.stat-card__label {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted-on-light);
+}
+
+.about__interests {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.interest__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-text-on-light);
+  color: var(--color-surface-light);
+}
+
+.interest__title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.interest__text {
+  margin-top: 0.5rem;
+  color: var(--color-muted-on-light);
+}
+
+@media (max-width: 900px) {
+  .about__layout,
+  .about__interests {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .about__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
