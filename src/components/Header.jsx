@@ -33,7 +33,7 @@ function Header() {
 
   // Repasse en affichage bureau : on referme le menu mobile.
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 861px)')
+    const mq = window.matchMedia('(min-width: 1025px)')
     const onChange = (e) => e.matches && setMenuOpen(false)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
@@ -44,8 +44,7 @@ function Header() {
       <div className="header__inner container">
         <a className="header__brand" href="#accueil" onClick={() => setMenuOpen(false)}>
           <span className="header__mark" aria-hidden="true">PM</span>
-          <span className="header__name">{site.shortName}</span>
-          <span className="visually-hidden">{site.name}</span>
+          <span className="header__name">{site.name}</span>
         </a>
 
         <button

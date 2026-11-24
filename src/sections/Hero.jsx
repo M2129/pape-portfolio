@@ -45,7 +45,7 @@ function Hero() {
                 <span className="tok-k">const</span> profil = {'{'}
                 {'\n'}  role: <span className="tok-s">&quot;Web &amp; Mobile&quot;</span>,
                 {'\n'}  ville: <span className="tok-s">&quot;Dakar&quot;</span>,
-                {'\n'}  objectif: <span className="tok-s">&quot;apprendre&quot;</span>
+                {'\n'}  focus: <span className="tok-s">&quot;Solutions numériques&quot;</span>
                 {'\n'}{'}'}
               </code>
             </pre>

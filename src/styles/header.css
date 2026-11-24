@@ -91,7 +91,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1024px) {
   .header__toggle {
     display: grid;
   }
@@ -137,8 +137,31 @@
   }
 }
 
-@media (max-width: 420px) {
+.header__brand {
+  min-width: 0;
+}
+
+.header__mark {
+  flex-shrink: 0;
+}
+
+.header__name {
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+@media (max-width: 480px) {
+  .header__brand {
+    gap: 0.55rem;
+  }
+
   .header__name {
-    display: none;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .header__name {
+    font-size: 0.75rem;
   }
 }

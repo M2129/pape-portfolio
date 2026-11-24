@@ -106,7 +106,7 @@
   position: absolute;
   right: -1.5rem;
   bottom: 0;
-  width: 15.5rem;
+  width: 17rem;
   border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
   background: rgb(28 32 40 / 0.96);
@@ -173,7 +173,18 @@
 
   .hero__code {
     right: -0.5rem;
-    width: 14rem;
+    width: 16rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero__code {
+    right: 0;
+    width: 15rem;
+  }
+
+  .hero__code pre {
+    font-size: 0.72rem;
   }
 }
 
