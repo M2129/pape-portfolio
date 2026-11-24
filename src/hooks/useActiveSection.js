@@ -5,6 +5,8 @@ export function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0])
 
   useEffect(() => {
+    // Sans IntersectionObserver, le lien actif reste simplement le premier.
+    if (typeof IntersectionObserver === 'undefined') return undefined
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

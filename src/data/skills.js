@@ -12,6 +12,7 @@ import php from '../assets/icons/php.svg'
 import react from '../assets/icons/react.svg'
 import sqlite from '../assets/icons/sqlite.svg'
 import typescript from '../assets/icons/typescript.svg'
+import vscode from '../assets/icons/vscode.svg'
 import vue from '../assets/icons/vuedotjs.svg'
 
 // Pour signaler une technologie en cours d'apprentissage, ajouter `status: 'learning'`.
@@ -25,7 +26,7 @@ export const skillCategories = [
       { name: 'CSS3', icon: css },
       { name: 'JavaScript', icon: javascript },
       { name: 'React', icon: react },
-      { name: 'Vue.js', icon: vue },
+      { name: 'Vue.js', icon: vue, status: 'learning' },
     ],
   },
   {
@@ -35,7 +36,7 @@ export const skillCategories = [
       { name: 'PHP', icon: php },
       { name: 'Laravel', icon: laravel },
       { name: 'Node.js', icon: node },
-      { name: 'TypeScript', icon: typescript },
+      { name: 'TypeScript', icon: typescript, status: 'learning' },
     ],
   },
   {
@@ -53,6 +54,7 @@ export const skillCategories = [
       { name: 'Git', icon: git },
       { name: 'GitHub', icon: github },
       { name: 'Docker', icon: docker },
+      { name: 'VS Code', icon: vscode },
       { name: 'Figma', icon: figma },
     ],
   },

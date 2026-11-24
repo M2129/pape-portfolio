@@ -32,3 +32,12 @@
   opacity: 1;
   transform: none;
 }
+
+/* Préférence de mouvement réduit : contenu visible immédiatement, sans animation. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
