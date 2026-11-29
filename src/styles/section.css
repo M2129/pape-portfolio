@@ -41,3 +41,58 @@
     transition: none;
   }
 }
+
+/* États de chargement, d'erreur et vide des sections publiques CMS */
+.section-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+}
+
+.section--light .section-status {
+  border: 1px solid var(--color-border-light);
+  background: var(--color-white);
+  color: var(--color-muted-on-light);
+}
+
+.section--dark .section-status {
+  border: 1px solid var(--color-border-dark);
+  background: var(--color-bg-alt);
+  color: var(--color-muted);
+}
+
+.section-status--error {
+  border-color: rgb(179 38 30 / 0.45);
+}
+
+.section-status__retry {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.section-status__spin {
+  animation: section-spin 1s linear infinite;
+}
+
+@keyframes section-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.timeline-item__description {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}

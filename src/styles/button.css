@@ -39,6 +39,7 @@
 }
 
 .btn--outline {
+  background: transparent;
   border-color: var(--color-border-dark);
   color: var(--color-text-on-dark);
 }

@@ -9,8 +9,37 @@
   margin-bottom: 1.5rem;
 }
 
-.about__role {
+.about__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   margin-bottom: 1.25rem;
+}
+
+.about__avatar,
+.about__avatar-fallback {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.about__avatar {
+  object-fit: cover;
+  border: 1px solid var(--color-border-light);
+}
+
+.about__avatar-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--color-text-on-light);
+  color: var(--color-surface-light);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.about__role {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--color-accent-strong);

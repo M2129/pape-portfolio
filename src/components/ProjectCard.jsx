@@ -1,16 +1,24 @@
+import { useState } from 'react'
 import { Code, ExternalLink, Image } from 'lucide-react'
 import Button from './Button'
 import '../styles/projects.css'
 
 function ProjectCard({ project, index }) {
   const { name, description, technologies, status, image, demoUrl, repoUrl } = project
+  const [imageError, setImageError] = useState(false)
   const number = String(index + 1).padStart(2, '0')
+  const showImage = Boolean(image) && !imageError
 
   return (
     <article className="project-card">
-      <div className={`project-card__cover ${image ? '' : 'is-placeholder'}`}>
-        {image ? (
-          <img src={image} alt={`Capture d'écran du projet ${name}`} loading="lazy" />
+      <div className={`project-card__cover ${showImage ? '' : 'is-placeholder'}`}>
+        {showImage ? (
+          <img
+            src={image}
+            alt={`Capture d'écran du projet ${name}`}
+            loading="lazy"
+            onError={() => setImageError(true)}
+          />
         ) : (
           <>
             <span className="project-card__number" aria-hidden="true">{number}</span>

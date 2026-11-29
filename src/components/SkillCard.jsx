@@ -8,7 +8,9 @@ const statusLabels = {
 function SkillCard({ name, icon, status }) {
   return (
     <li className="skill-card">
-      <img className="skill-card__icon" src={icon} alt="" loading="lazy" />
+      {icon && (
+        <img className="skill-card__icon" src={icon} alt="" loading="lazy" />
+      )}
       <span className="skill-card__name">{name}</span>
       {statusLabels[status] && <span className="skill-card__badge">{statusLabels[status]}</span>}
     </li>

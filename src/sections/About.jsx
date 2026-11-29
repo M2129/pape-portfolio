@@ -1,23 +1,42 @@
+import { useState } from 'react'
 import { Globe, Lightbulb, Smartphone } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import StatCard from '../components/StatCard'
 import { aboutInterests, aboutParagraphs, aboutStats } from '../data/about'
 import { site } from '../data/site'
+import { usePublicSectionData } from '../hooks/usePublicSectionData'
+import { fetchPublicProfilePhoto } from '../services/publicPortfolio'
 import '../styles/about.css'
 
 const icons = { Globe, Smartphone, Lightbulb }
 
 function About() {
+  const { items: avatar } = usePublicSectionData(fetchPublicProfilePhoto, null)
+  const [avatarLoadError, setAvatarLoadError] = useState(false)
+
   return (
     <section id="a-propos" className="section section--light about" aria-labelledby="about-title">
       <div className="container">
         <div className="about__layout">
           <Reveal className="about__text">
             <SectionHeading id="about-title" eyebrow="À propos" title="Un parcours tourné vers le développement" />
-            <p className="about__role">
-              {site.name} <span aria-hidden="true">·</span> {site.role}
-            </p>
+            <div className="about__identity">
+              {avatar?.url && !avatarLoadError ? (
+                <img
+                  className="about__avatar"
+                  src={avatar.url}
+                  alt={avatar.altText || site.name}
+                  loading="lazy"
+                  onError={() => setAvatarLoadError(true)}
+                />
+              ) : (
+                <span className="about__avatar-fallback" aria-hidden="true">PM</span>
+              )}
+              <p className="about__role">
+                {site.name} <span aria-hidden="true">·</span> {site.role}
+              </p>
+            </div>
             {aboutParagraphs.map((text) => (
               <p key={text} className="about__paragraph">{text}</p>
             ))}
