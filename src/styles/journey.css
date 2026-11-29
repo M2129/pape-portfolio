@@ -1,0 +1,105 @@
+.journey__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.journey-group__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.journey-group__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  color: var(--color-accent-soft);
+}
+
+/* Ligne verticale et repères */
+.timeline {
+  position: relative;
+  margin: 0 0 0 1.25rem;
+  padding: 0 0 0 2rem;
+  list-style: none;
+  border-left: 1px solid var(--color-border-dark);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 1.25rem;
+}
+
+.timeline-item:hover {
+  border-color: var(--color-accent);
+}
+
+.timeline-item__marker {
+  position: absolute;
+  top: 1.65rem;
+  left: calc(-2rem - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+}
+
+/* Formation : repère plein ; expérience : repère creux */
+.journey-group--formation .timeline-item__marker {
+  background: var(--color-accent);
+}
+
+.timeline-item__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.timeline-item__organization {
+  margin-top: 0.35rem;
+  color: #c4c8d0;
+}
+
+.timeline-item__duration {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  color: var(--color-accent-soft);
+}
+
+@media (max-width: 860px) {
+  .journey__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline {
+    margin-left: 0.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item__marker {
+    left: calc(-1.5rem - 0.4rem);
+  }
+}

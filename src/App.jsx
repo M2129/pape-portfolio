@@ -1,6 +1,8 @@
 import Header from './components/Header'
 import About from './sections/About'
 import Hero from './sections/Hero'
+import Journey from './sections/Journey'
+import Projects from './sections/Projects'
 import Skills from './sections/Skills'
 import './App.css'
 
@@ -13,6 +15,8 @@ function App() {
         <Hero />
         <About />
         <Skills />
+        <Projects />
+        <Journey />
       </main>
     </>
   )
