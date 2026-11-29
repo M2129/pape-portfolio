@@ -1,0 +1,134 @@
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.contact-form__note {
+  font-size: var(--text-sm);
+  color: var(--color-muted-on-light);
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.contact-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-on-light);
+}
+
+.field__control {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-light);
+  font: inherit;
+  color: var(--color-text-on-light);
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+textarea.field__control {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.field__control:hover {
+  border-color: rgb(17 19 24 / 0.3);
+}
+
+.field__control:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-white);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.field.has-error .field__control {
+  border-color: #b3261e;
+}
+
+.field__error {
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+
+.field__hint {
+  font-size: 0.85rem;
+  color: var(--color-muted-on-light);
+}
+
+.contact-form__feedback:empty {
+  display: none;
+}
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.feedback svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.feedback--success {
+  background: rgb(117 104 245 / 0.1);
+  color: var(--color-accent-strong);
+}
+
+.feedback--error {
+  background: rgb(179 38 30 / 0.08);
+  color: #8c1d18;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.btn[aria-busy='true'] .btn__icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-form__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form .btn {
+    justify-self: stretch;
+  }
+}

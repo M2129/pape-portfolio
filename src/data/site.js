@@ -5,7 +5,8 @@ export const site = {
   location: 'Dakar, Sénégal',
   tagline: 'Je transforme des idées en solutions numériques modernes et utiles.',
   github: 'https://github.com/M2129',
-  email: null,
-  phone: null,
-  linkedin: null,
+  email: null, // ex. 'adresse@exemple.com'
+  phone: null, // ex. '+221 xx xxx xx xx'
+  whatsapp: null, // numéro international, chiffres uniquement, ex. '221xxxxxxxxx'
+  linkedin: null, // URL complète du profil
 }
