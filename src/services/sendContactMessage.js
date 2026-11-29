@@ -1,28 +1,20 @@
-// Envoi du formulaire de contact vers un service tiers (Formspree, Getform, etc.).
-//
-// Configuration : définir `VITE_CONTACT_ENDPOINT` (voir `.env.example`) avec l'URL
-// fournie par le service. Tant qu'elle est absente, aucun envoi n'est tenté.
-export const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT || null
+import { supabase } from '../lib/supabase'
 
-export const isContactConfigured = Boolean(contactEndpoint)
-
-const TIMEOUT_MS = 15000
-
-// Résout uniquement si le service a réellement accepté le message ; lève une erreur sinon.
+// Enregistre un message dans Supabase.
 export async function sendContactMessage(payload) {
-  if (!contactEndpoint) throw new Error('not-configured')
+  // Le champ piège contient quelque chose : on ignore cette soumission.
+  if (payload._gotcha) return
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetch(contactEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
+  const { error } = await supabase
+    .from('contact_messages')
+    .insert({
+      name: payload.name,
+      email: payload.email,
+      subject: payload.subject,
+      message: payload.message,
     })
-    if (!response.ok) throw new Error(`http-${response.status}`)
-  } finally {
-    clearTimeout(timer)
+
+  if (error) {
+    throw error
   }
 }
