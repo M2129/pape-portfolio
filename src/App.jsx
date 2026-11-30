@@ -1,5 +1,4 @@
 import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
-import EntryExperience from './components/EntryExperience'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
@@ -16,7 +15,7 @@ import AdminSkills from './pages/AdminSkills'
 import About from './sections/About'
 import Contact from './sections/Contact'
 import Hero from './sections/Hero'
-import Journey from './sections/Journey'
+import Method from './sections/Method'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
 import './App.css'
@@ -26,11 +25,10 @@ function PublicPortfolio() {
   const { reducedMotion, toggleReducedMotion } = useReducedMotionPreference()
   const mode = searchParams.get('v')
 
-  const openSite = () => setSearchParams({ v: 'site' })
+  const openSite = () => setSearchParams({})
   const openStory = () => setSearchParams({ v: 'story' })
-  const openEntry = () => setSearchParams({})
   const openSiteContact = () => {
-    setSearchParams({ v: 'site' })
+    setSearchParams({})
     requestAnimationFrame(() => {
       setTimeout(() => {
         document.getElementById('contact')?.scrollIntoView({
@@ -45,18 +43,7 @@ function PublicPortfolio() {
       <StoryExperience
         onSwitchToSite={openSite}
         onSwitchToContact={openSiteContact}
-        onReturnEntry={openEntry}
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={toggleReducedMotion}
-      />
-    )
-  }
-
-  if (mode !== 'site') {
-    return (
-      <EntryExperience
-        onSelectSite={openSite}
-        onSelectStory={openStory}
+        onReturnEntry={openSite}
         reducedMotion={reducedMotion}
         onToggleReducedMotion={toggleReducedMotion}
       />
@@ -68,7 +55,6 @@ function PublicPortfolio() {
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <Header
         onOpenStory={openStory}
-        onReturnEntry={openEntry}
         reducedMotion={reducedMotion}
         onToggleReducedMotion={toggleReducedMotion}
       />
@@ -77,10 +63,10 @@ function PublicPortfolio() {
         <About />
         <Skills />
         <Projects />
-        <Journey />
+        <Method />
         <Contact />
       </main>
-      <Footer onOpenStory={openStory} onReturnEntry={openEntry} />
+      <Footer onOpenStory={openStory} />
     </>
   )
 }

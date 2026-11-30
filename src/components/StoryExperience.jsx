@@ -384,8 +384,8 @@ function StoryExperience({
             <button
               type="button"
               className="story-nav-pill"
-              onClick={onReturnEntry}
-              aria-label="Retour à l'écran d'entrée"
+              onClick={onReturnEntry || onSwitchToSite}
+              aria-label="Retour au portfolio"
             >
               <Home size={15} aria-hidden="true" />
               <span>Accueil</span>

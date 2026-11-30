@@ -1,41 +1,63 @@
 :root {
-  /* Palette éditoriale : Obsidienne, Albâtre chaud & Cuivre patiné */
-  --color-bg: #0a0a0b;
-  --color-bg-alt: #121215;
-  --color-surface-elevated: #17171b;
-  --color-surface-light: #f4f1ea;
+  /* Palette Bleu & Blanc éditoriale */
   --color-white: #ffffff;
-  --color-accent: #d97757;
-  --color-accent-strong: #b85636;
-  --color-accent-soft: #e69d84;
-  --color-muted: #8e8d8a;
-  --color-muted-on-light: #5c5b57;
-  --color-text-on-dark: #f4f1ea;
-  --color-text-on-light: #121214;
-  --color-border-dark: rgb(244 241 234 / 0.11);
-  --color-border-light: rgb(18 18 20 / 0.13);
+  --color-surface-white: #ffffff;
+  --color-surface-light: #f5f8fe;
+  --color-surface-tint: #eaf2ff;
+  --color-navy: #102b5c;
+  --color-ink: #14213d;
+
+  /* Tokens conservés pour les surfaces sombres / admin */
+  --color-bg: #102b5c;
+  --color-bg-alt: #14213d;
+  --color-surface-elevated: #172a52;
+
+  /* Accents bleus */
+  --color-accent: #1646c8;
+  --color-accent-strong: #102b5c;
+  --color-accent-soft: #3678e8;
+
+  /* Textes & bordures */
+  --color-muted: #64748b;
+  --color-muted-on-light: #64748b;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-light: #14213d;
+  --color-border-dark: rgb(255 255 255 / 0.16);
+  --color-border-light: #dce6f5;
+
+  /* Ombres légères bleutées */
+  --shadow-sm: 0 4px 16px rgb(16 43 92 / 0.06);
+  --shadow-md: 0 14px 36px rgb(16 43 92 / 0.09);
+  --shadow-lg: 0 24px 56px rgb(16 43 92 / 0.14);
 
   /* Typographie */
-  --font-display: 'Space Grotesk Variable', 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --text-sm: 0.875rem;
   --text-base: 1rem;
-  --text-lg: clamp(1.05rem, 1rem + 0.28vw, 1.22rem);
-  --text-h1: clamp(2.6rem, 1.6rem + 4.8vw, 5.4rem);
-  --text-h2: clamp(1.95rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-lg: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --text-h1: clamp(2.5rem, 1.4rem + 4.4vw, 5.15rem);
+  --text-h2: clamp(2rem, 1.3rem + 2.6vw, 3.45rem);
 
   /* Espacements et mise en page */
-  --space-section: clamp(5rem, 3.5rem + 6vw, 9rem);
-  --container: 74rem;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --header-height: 4.5rem;
+  --space-section: clamp(4.75rem, 3.4rem + 5.5vw, 8.5rem);
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --header-height: 4.85rem;
+  --header-height-compact: 3.45rem;
 
   /* Formes architecturales et mouvement */
-  --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration: 0.3s;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: var(--ease-editorial);
+  --duration: 0.32s;
+  --duration-fast: 0.28s;
+  --duration-base: 0.65s;
+  --duration-slow: 0.95s;
 }

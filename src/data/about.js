@@ -1,9 +1,10 @@
-// Contenu de la section À propos. Aucune donnée non confirmée.
+// Contenu éditorial de la section À propos — sans répétition du Hero ni du parcours détaillé.
 export const aboutParagraphs = [
-  "Je suis Pape Mamadou Seck DIEYE, développeur Web et Mobile passionné par la conception et le développement de solutions numériques. J'aime transformer des idées en applications utiles, modernes et accessibles.",
-  "Étudiant en Licence 2 BCGS à l'UCAD, j'ai suivi une formation de 10 mois à l'Orange Digital Center / Sonatel Academy et effectué 3 mois en maintenance informatique à l'ISEP de Diamniadio. Je cherche constamment à améliorer mes compétences et à relever de nouveaux défis techniques.",
+  "Basé à Dakar, je conçois et développe des applications web et mobiles pensées pour répondre à des usages concrets, avec une attention particulière portée à la clarté des interfaces et à la fiabilité technique.",
+  "J'aborde chaque projet en partant du besoin réel des utilisateurs afin de bâtir des produits numériques sobres, rapides et maintenables, tout en continuant d'approfondir mes compétences sur des architectures modernes.",
 ]
 
+// Conservé pour compatibilité avec src/services/adminProfile.js (non affiché sur la page publique).
 export const aboutStats = [
   { value: 'L2', label: 'Licence BCGS, UCAD' },
   { value: '10 mois', label: 'Formation, Orange Digital Center / Sonatel Academy' },
@@ -11,7 +12,7 @@ export const aboutStats = [
   { value: '4', label: 'Projets présentés dans ce portfolio' },
 ]
 
-// `icon` correspond à un nom d'icône Lucide, résolu dans About.jsx.
+// `icon` correspond à un nom d'icône Lucide, résolu dans About.jsx et Method.jsx.
 export const aboutInterests = [
   {
     icon: 'Globe',

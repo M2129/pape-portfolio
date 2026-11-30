@@ -3,6 +3,6 @@ export const navigation = [
   { id: 'a-propos', label: 'À propos' },
   { id: 'competences', label: 'Compétences' },
   { id: 'projets', label: 'Projets' },
-  { id: 'parcours', label: 'Parcours' },
+  { id: 'methode', label: 'Approche' },
   { id: 'contact', label: 'Contact' },
 ]

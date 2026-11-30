@@ -145,9 +145,9 @@ function ParticleSphere({
       uPointScale: {
         value: subtle ? (isMobile ? 0.55 : 0.65) : isMobile ? 0.68 : 0.8,
       },
-      uAlphaScale: { value: subtle ? 0.45 : 0.82 },
-      uColorPrimary: { value: new THREE.Color('#f4f1ea') },
-      uColorAccent: { value: new THREE.Color('#d97757') },
+      uAlphaScale: { value: subtle ? 0.34 : 0.82 },
+      uColorPrimary: { value: new THREE.Color(subtle ? '#3678e8' : '#eaf2ff') },
+      uColorAccent: { value: new THREE.Color(subtle ? '#1646c8' : '#3678e8') },
     }
 
     const material = new THREE.ShaderMaterial({

@@ -7,9 +7,20 @@ import '../styles/footer.css'
 
 const socials = getContactChannels(site).filter((channel) => channel.kind === 'social')
 
-function Footer({ onOpenStory, onReturnEntry }) {
+function Footer({ onOpenStory }) {
+  const scrollToTop = (event) => {
+    event.preventDefault()
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    })
+  }
+
   return (
-    <footer className="footer section--dark">
+    <footer className="footer section--navy">
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
@@ -21,20 +32,18 @@ function Footer({ onOpenStory, onReturnEntry }) {
             <ul>
               {navigation.map((item) => (
                 <li key={item.id}>
-                  <a href={`#${item.id}`}>{item.label}</a>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={item.id === 'accueil' ? scrollToTop : undefined}
+                  >
+                    {item.label}
+                  </a>
                 </li>
               ))}
               {onOpenStory && (
                 <li>
                   <button type="button" className="footer__mode-link" onClick={onOpenStory}>
                     The Story
-                  </button>
-                </li>
-              )}
-              {onReturnEntry && (
-                <li>
-                  <button type="button" className="footer__mode-link" onClick={onReturnEntry}>
-                    Entrée
                   </button>
                 </li>
               )}
@@ -57,7 +66,7 @@ function Footer({ onOpenStory, onReturnEntry }) {
 
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} {site.name}. Tous droits réservés.</p>
-          <a className="footer__to-top" href="#accueil">
+          <a className="footer__to-top" href="#accueil" onClick={scrollToTop}>
             Retour en haut
             <ArrowUp size={16} aria-hidden="true" />
           </a>

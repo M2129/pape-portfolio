@@ -2,20 +2,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 0.85rem 1.45rem;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition:
     background-color var(--duration) var(--ease),
     border-color var(--duration) var(--ease),
     color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
     transform var(--duration) var(--ease);
 }
 
@@ -33,32 +33,40 @@
 
 .btn--primary {
   background: var(--color-accent);
-  color: #0a0a0b;
+  color: var(--color-white);
   font-weight: 600;
+  box-shadow: 0 8px 22px rgb(22 70 200 / 0.22);
 }
 
 .btn--primary:hover {
-  background: var(--color-accent-soft);
+  background: var(--color-accent-strong);
+  box-shadow: 0 12px 28px rgb(16 43 92 / 0.28);
+  transform: translateY(-1px);
 }
 
 .btn--outline {
+  background: var(--color-white);
+  border-color: var(--color-border-light);
+  color: var(--color-text-on-light);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-tint);
+  color: var(--color-accent);
+}
+
+/* Variante outline sur fond bleu profond / sombre */
+.section--navy .btn--outline,
+.section--dark .btn--outline {
   background: transparent;
   border-color: var(--color-border-dark);
   color: var(--color-text-on-dark);
 }
 
-.btn--outline:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent-soft);
-}
-
-/* Variante outline sur fond clair */
-.section--light .btn--outline {
-  border-color: var(--color-border-light);
-  color: var(--color-text-on-light);
-}
-
-.section--light .btn--outline:hover {
-  border-color: var(--color-accent-strong);
-  color: var(--color-accent-strong);
+.section--navy .btn--outline:hover,
+.section--dark .btn--outline:hover {
+  border-color: var(--color-white);
+  background: rgb(255 255 255 / 0.1);
+  color: var(--color-white);
 }

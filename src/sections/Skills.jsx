@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { CircleAlert, LoaderCircle } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
@@ -22,6 +22,7 @@ function Skills() {
     [],
   )
   const { items: projects } = usePublicSectionData(fetchPublicProjects, [])
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
   const projectsByTech = useMemo(() => {
     const map = new Map()
@@ -37,17 +38,66 @@ function Skills() {
     return map
   }, [projects])
 
+  const visibleCategories = useMemo(() => {
+    if (selectedCategory === 'all') return skillCategories
+    return skillCategories.filter((cat) => String(cat.id) === selectedCategory)
+  }, [skillCategories, selectedCategory])
+
+  const totalSkills = useMemo(
+    () => skillCategories.reduce((sum, cat) => sum + (cat.items?.length ?? 0), 0),
+    [skillCategories],
+  )
+
   return (
-    <section id="competences" className="section section--dark skills" aria-labelledby="skills-title">
+    <section
+      id="competences"
+      className="section section--white section-stack skills"
+      style={{ '--stack-z': 3 }}
+      aria-labelledby="skills-title"
+    >
       <div className="container">
-        <Reveal>
-          <SectionHeading
-            id="skills-title"
-            eyebrow="Compétences"
-            title="Savoir-faire technique"
-            intro="Technologies organisées par domaine, avec indication des outils en cours d'apprentissage et de leur lien avec mes réalisations."
-          />
-        </Reveal>
+        <div className="skills__top">
+          <Reveal>
+            <SectionHeading
+              id="skills-title"
+              eyebrow="03 · Compétences"
+              title={
+                <>
+                  Savoir-faire <span className="skills__title-accent">technique.</span>
+                </>
+              }
+              intro="Technologies organisées par domaine, avec indication des outils en cours d'apprentissage et de leur lien avec mes réalisations."
+            />
+          </Reveal>
+
+          {!loading && !error && skillCategories.length > 1 && (
+            <div className="skills__tabs" role="tablist" aria-label="Filtrer par catégorie de compétences">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedCategory === 'all'}
+                className={`skills__tab ${selectedCategory === 'all' ? 'is-active' : ''}`}
+                onClick={() => setSelectedCategory('all')}
+              >
+                <span>Toutes</span>
+                <span className="skills__tab-count">{totalSkills}</span>
+              </button>
+              {skillCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedCategory === String(cat.id)}
+                  className={`skills__tab ${selectedCategory === String(cat.id) ? 'is-active' : ''}`}
+                  onClick={() => setSelectedCategory(String(cat.id))}
+                >
+                  <span>{cat.title}</span>
+                  <span className="skills__tab-count">{cat.items?.length ?? 0}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
 
         {loading ? (
           <div className="section-status" role="status" aria-live="polite">
@@ -68,39 +118,39 @@ function Skills() {
           </div>
         ) : (
           <div className="skills__rows">
-            {skillCategories.map((category, index) => (
-              <Reveal
-                as="section"
+            {visibleCategories.map((category, index) => (
+              <section
                 key={category.id}
                 className="skill-row"
-                delay={index * 70}
                 aria-labelledby={`skills-${category.id}`}
               >
                 <div className="skill-row__head">
-                  <span className="skill-row__num">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+                  <span className="skill-row__num">{String(index + 1).padStart(2, '0')}</span>
                   <h3 id={`skills-${category.id}`} className="skill-row__title">
                     {category.title}
                   </h3>
-                  <p className="skill-row__count">
-                    {category.items.length}{' '}
-                    {category.items.length > 1 ? 'technologies' : 'technologie'}
-                  </p>
+                  <span className="skill-row__count">
+                    {(category.items ?? []).length}{' '}
+                    {(category.items ?? []).length > 1 ? 'outils' : 'outil'}
+                  </span>
                 </div>
 
-                <ul className="skill-row__list">
-                  {category.items.map((item) => (
+                <ul
+                  key={`${selectedCategory}-${category.id}`}
+                  className="skill-row__grid"
+                >
+                  {(category.items ?? []).map((skill, skillIndex) => (
                     <SkillCard
-                      key={item.id ?? item.name}
-                      {...item}
-                      relatedProjects={
-                        projectsByTech.get(normalizeTechName(item.name)) ?? []
-                      }
+                      key={skill.id || skill.name}
+                      index={skillIndex + 1}
+                      name={skill.name}
+                      icon={skill.icon}
+                      status={skill.status}
+                      relatedProjects={projectsByTech.get(normalizeTechName(skill.name)) ?? []}
                     />
                   ))}
                 </ul>
-              </Reveal>
+              </section>
             ))}
           </div>
         )}

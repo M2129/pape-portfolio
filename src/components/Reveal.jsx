@@ -1,13 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 import '../styles/section.css'
 
-// Fait apparaître son contenu en fondu quand il entre dans l'écran.
+const VALID_VARIANTS = new Set([
+  'fade-up',
+  'fade-in',
+  'reveal-left',
+  'reveal-right',
+  'reveal-scale',
+  'reveal-blur',
+])
+
+// Fait apparaître son contenu avec une variante éditoriale quand il entre dans l'écran.
 // Un élément déjà dépassé (saut vers une ancre située plus bas) est aussi révélé,
 // pour qu'aucun contenu ne reste invisible au retour en arrière.
-// `delay` (en ms) permet un léger décalage entre éléments voisins.
-function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...props }) {
+function Reveal({
+  as: Tag = 'div',
+  variant = 'fade-up',
+  delay = 0,
+  duration,
+  className = '',
+  style,
+  children,
+  ...props
+}) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
+  const safeVariant = VALID_VARIANTS.has(variant) ? variant : 'fade-up'
 
   useEffect(() => {
     const el = ref.current
@@ -23,7 +41,6 @@ function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...props
       setVisible(true)
       stop()
     }
-    // Un saut d'ancre ne produit aucune notification pour les éléments survolés.
     const onScroll = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
@@ -42,11 +59,17 @@ function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...props
     return stop
   }, [])
 
+  const mergedStyle = {
+    '--reveal-delay': `${delay}ms`,
+    ...(duration !== undefined ? { '--reveal-duration': `${duration}ms` } : {}),
+    ...style,
+  }
+
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`.trim()}
-      style={{ '--reveal-delay': `${delay}ms` }}
+      className={`reveal reveal--${safeVariant} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      style={mergedStyle}
       {...props}
     >
       {children}
