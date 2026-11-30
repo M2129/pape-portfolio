@@ -12,8 +12,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-surface-white);
-  color: var(--color-text-on-light);
+  background: var(--surface-page);
+  color: var(--text-primary);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.65;
@@ -65,7 +65,7 @@ button {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--text-on-brand);
 }
 
 .container {
@@ -81,7 +81,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-accent-soft);
+  color: var(--text-accent);
 }
 
 .visually-hidden {

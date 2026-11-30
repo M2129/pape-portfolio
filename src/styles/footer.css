@@ -33,19 +33,13 @@
   gap: 0.65rem 1.35rem;
 }
 
-.footer__nav a,
-.footer__mode-link {
+.footer__nav a {
   font-size: 0.9rem;
   color: rgb(255 255 255 / 0.78);
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
   transition: color var(--duration) var(--ease);
 }
 
-.footer__nav a:hover,
-.footer__mode-link:hover {
+.footer__nav a:hover {
   color: #93c5fd;
 }
 

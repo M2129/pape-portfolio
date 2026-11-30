@@ -1,10 +1,10 @@
 .contact {
   padding-block: var(--space-section);
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .contact__title-accent {
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .contact__layout {
@@ -22,7 +22,7 @@
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--text-primary);
   margin-bottom: 1.1rem;
 }
 
@@ -36,9 +36,9 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.9rem 1.05rem;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: var(--color-surface-light);
+  background: var(--surface-alt);
   transition:
     border-color var(--duration) var(--ease),
     background-color var(--duration) var(--ease),
@@ -46,8 +46,8 @@
 }
 
 .channel--link:hover {
-  border-color: var(--color-accent);
-  background: var(--color-white);
+  border-color: var(--text-accent);
+  background: var(--surface-card);
   transform: translateY(-2px);
 }
 
@@ -57,8 +57,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: var(--radius-sm);
-  background: var(--color-surface-tint);
-  color: var(--color-accent);
+  background: var(--surface-tint);
+  color: var(--text-accent);
   flex-shrink: 0;
 }
 
@@ -72,13 +72,13 @@
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .channel__value {
   font-size: 0.94rem;
   font-weight: 500;
-  color: var(--color-ink);
+  color: var(--text-primary);
   overflow-wrap: anywhere;
 }
 
@@ -89,7 +89,7 @@
 .contact__cv-error {
   margin-top: 0.6rem;
   font-size: 0.85rem;
-  color: #b91c1c;
+  color: var(--color-danger);
 }
 
 @media (max-width: 900px) {

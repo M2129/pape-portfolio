@@ -29,6 +29,32 @@
   --shadow-sm: 0 4px 16px rgb(16 43 92 / 0.06);
   --shadow-md: 0 14px 36px rgb(16 43 92 / 0.09);
   --shadow-lg: 0 24px 56px rgb(16 43 92 / 0.14);
+  --shadow-stack: 0 -24px 56px rgb(16 43 92 / 0.11);
+
+  /* Palette sémantique — Mode clair (défaut) */
+  --surface-page: #ffffff;
+  --surface-alt: #f5f8fe;
+  --surface-card: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-tint: #eaf2ff;
+  --surface-glass: rgb(255 255 255 / 0.62);
+  --surface-glass-strong: rgb(255 255 255 / 0.94);
+  --surface-overlay: rgb(17 19 24 / 0.72);
+
+  --text-primary: #14213d;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-accent: #1646c8;
+  --text-on-brand: #ffffff;
+
+  --border-subtle: #dce6f5;
+  --border-strong: rgb(20 33 61 / 0.24);
+
+  --color-danger: #b3261e;
+  --color-danger-hover: #8c1d18;
+  --color-danger-bg: rgb(179 38 30 / 0.08);
+  --color-success: #15803d;
+  --color-success-bg: rgb(21 128 61 / 0.1);
 
   /* Typographie */
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
@@ -60,4 +86,36 @@
   --duration-fast: 0.28s;
   --duration-base: 0.65s;
   --duration-slow: 0.95s;
+}
+
+/* Palette sémantique — Mode sombre (#1646C8 conservé comme bleu identitaire) */
+[data-theme='dark'] {
+  --surface-page: #0b1220;
+  --surface-alt: #111a2e;
+  --surface-card: #131e36;
+  --surface-elevated: #172542;
+  --surface-tint: rgb(54 120 232 / 0.18);
+  --surface-glass: rgb(11 18 32 / 0.72);
+  --surface-glass-strong: rgb(17 26 46 / 0.92);
+  --surface-overlay: rgb(4 8 18 / 0.8);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-accent: #60a5fa;
+  --text-on-brand: #ffffff;
+
+  --border-subtle: #1e2d4a;
+  --border-strong: rgb(148 163 184 / 0.28);
+
+  --shadow-sm: 0 4px 16px rgb(0 0 0 / 0.28);
+  --shadow-md: 0 14px 36px rgb(0 0 0 / 0.36);
+  --shadow-lg: 0 24px 56px rgb(0 0 0 / 0.48);
+  --shadow-stack: 0 -24px 56px rgb(0 0 0 / 0.45);
+
+  --color-danger: #f87171;
+  --color-danger-hover: #ef4444;
+  --color-danger-bg: rgb(248 113 113 / 0.14);
+  --color-success: #4ade80;
+  --color-success-bg: rgb(74 222 128 / 0.14);
 }

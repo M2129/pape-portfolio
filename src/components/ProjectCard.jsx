@@ -18,16 +18,16 @@ function ProjectArtwork({ index, number, name }) {
         {variant === 0 && (
           <>
             <circle cx="235" cy="125" r="88" stroke="currentColor" strokeOpacity="0.16" />
-            <circle cx="235" cy="125" r="56" stroke="#1646c8" strokeOpacity="0.58" />
+            <circle cx="235" cy="125" r="56" stroke="var(--text-accent)" strokeOpacity="0.6" />
             <line x1="60" y1="125" x2="340" y2="125" stroke="currentColor" strokeOpacity="0.14" />
             <line x1="235" y1="20" x2="235" y2="230" stroke="currentColor" strokeOpacity="0.14" />
-            <circle cx="235" cy="125" r="5" fill="#1646c8" />
+            <circle cx="235" cy="125" r="5" fill="var(--text-accent)" />
           </>
         )}
         {variant === 1 && (
           <>
             <rect x="75" y="45" width="90" height="160" stroke="currentColor" strokeOpacity="0.14" />
-            <rect x="155" y="75" width="90" height="130" stroke="#1646c8" strokeOpacity="0.52" />
+            <rect x="155" y="75" width="90" height="130" stroke="var(--text-accent)" strokeOpacity="0.54" />
             <rect x="235" y="105" width="90" height="100" stroke="currentColor" strokeOpacity="0.22" />
             <line x1="50" y1="205" x2="350" y2="205" stroke="currentColor" strokeOpacity="0.2" />
           </>
@@ -35,15 +35,15 @@ function ProjectArtwork({ index, number, name }) {
         {variant === 2 && (
           <>
             <line x1="40" y1="210" x2="360" y2="40" stroke="currentColor" strokeOpacity="0.16" />
-            <line x1="40" y1="160" x2="310" y2="20" stroke="#3678e8" strokeOpacity="0.55" />
+            <line x1="40" y1="160" x2="310" y2="20" stroke="var(--color-accent-soft)" strokeOpacity="0.58" />
             <line x1="90" y1="230" x2="360" y2="90" stroke="currentColor" strokeOpacity="0.14" />
-            <rect x="186" y="111" width="28" height="28" stroke="#1646c8" strokeOpacity="0.72" />
+            <rect x="186" y="111" width="28" height="28" stroke="var(--text-accent)" strokeOpacity="0.72" />
           </>
         )}
         {variant === 3 && (
           <>
             <path d="M55 190 A145 145 0 0 1 345 190" stroke="currentColor" strokeOpacity="0.18" />
-            <path d="M95 190 A105 105 0 0 1 305 190" stroke="#1646c8" strokeOpacity="0.55" />
+            <path d="M95 190 A105 105 0 0 1 305 190" stroke="var(--text-accent)" strokeOpacity="0.58" />
             <path d="M135 190 A65 65 0 0 1 265 190" stroke="currentColor" strokeOpacity="0.22" />
             <line x1="55" y1="190" x2="345" y2="190" stroke="currentColor" strokeOpacity="0.18" />
           </>

@@ -5,6 +5,33 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1646C8" />
+    <script>
+      (function () {
+        var key = 'pape-portfolio-theme';
+        var theme = 'light';
+        try {
+          var saved = window.localStorage.getItem(key);
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (e) {
+          try {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+              theme = 'dark';
+            }
+          } catch (err) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#0B1220' : '#1646C8');
+        }
+      })();
+    </script>
     <title>Pape Mamadou Seck DIEYE — Développeur Web et Mobile</title>
     <meta
       name="description"

@@ -1,10 +1,10 @@
 .skills {
   padding-block: var(--space-section);
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .skills__title-accent {
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .skills__top {
@@ -29,10 +29,10 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
-  background: var(--color-surface-light);
-  color: var(--color-ink);
+  background: var(--surface-alt);
+  color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 0.86rem;
   font-weight: 500;
@@ -44,14 +44,14 @@
 }
 
 .skills__tab:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--text-accent);
+  color: var(--text-accent);
 }
 
 .skills__tab.is-active {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--text-on-brand);
 }
 
 .skills__tab-count {
@@ -70,7 +70,7 @@
   grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
   gap: 1.5rem 2.75rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--color-border-light);
+  border-top: 1px solid var(--border-subtle);
   align-items: start;
 }
 
@@ -86,19 +86,19 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .skill-row__title {
   font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--text-primary);
 }
 
 .skill-row__count {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .skill-row__grid {
@@ -114,9 +114,9 @@
   gap: 1rem;
   min-height: 7.4rem;
   padding: 1.1rem 1.15rem;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: var(--color-surface-light);
+  background: var(--surface-alt);
   animation: skill-card-in 0.48s var(--ease-editorial) var(--skill-delay, 0ms) both;
   transition:
     border-color var(--duration) var(--ease),
@@ -137,8 +137,8 @@
 }
 
 .skill-card:hover {
-  border-color: rgb(22 70 200 / 0.42);
-  background: var(--color-white);
+  border-color: rgb(54 120 232 / 0.45);
+  background: var(--surface-card);
   box-shadow: var(--shadow-md);
   transform: translateY(-3px);
 }
@@ -159,7 +159,7 @@
 .skill-card__index {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .skill-card__icon-wrap {
@@ -168,8 +168,8 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-sm);
-  background: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
 }
 
 .skill-card__icon {
@@ -182,7 +182,7 @@
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--text-primary);
 }
 
 .skill-card__meta {
@@ -197,8 +197,8 @@
   align-items: center;
   padding: 0.16rem 0.55rem;
   border-radius: var(--radius-pill);
-  background: var(--color-surface-tint);
-  color: var(--color-accent);
+  background: var(--surface-tint);
+  color: var(--text-accent);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
@@ -210,17 +210,17 @@
   gap: 0.25rem;
   padding: 0.16rem 0.55rem;
   border-radius: var(--radius-pill);
-  background: var(--color-white);
-  border: 1px solid var(--color-border-light);
-  color: var(--color-navy);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   transition: border-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
 
 .skill-card__projects:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--text-accent);
+  color: var(--text-accent);
 }
 
 @media (max-width: 860px) {

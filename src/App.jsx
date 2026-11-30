@@ -1,8 +1,7 @@
-import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
-import StoryExperience from './components/StoryExperience'
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference'
 import AdminCv from './pages/AdminCv'
 import AdminEducations from './pages/AdminEducations'
@@ -21,40 +20,12 @@ import Skills from './sections/Skills'
 import './App.css'
 
 function PublicPortfolio() {
-  const [searchParams, setSearchParams] = useSearchParams()
   const { reducedMotion, toggleReducedMotion } = useReducedMotionPreference()
-  const mode = searchParams.get('v')
-
-  const openSite = () => setSearchParams({})
-  const openStory = () => setSearchParams({ v: 'story' })
-  const openSiteContact = () => {
-    setSearchParams({})
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        document.getElementById('contact')?.scrollIntoView({
-          behavior: reducedMotion ? 'auto' : 'smooth',
-        })
-      }, 60)
-    })
-  }
-
-  if (mode === 'story') {
-    return (
-      <StoryExperience
-        onSwitchToSite={openSite}
-        onSwitchToContact={openSiteContact}
-        onReturnEntry={openSite}
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={toggleReducedMotion}
-      />
-    )
-  }
 
   return (
     <>
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <Header
-        onOpenStory={openStory}
         reducedMotion={reducedMotion}
         onToggleReducedMotion={toggleReducedMotion}
       />
@@ -66,7 +37,7 @@ function PublicPortfolio() {
         <Method />
         <Contact />
       </main>
-      <Footer onOpenStory={openStory} />
+      <Footer />
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { useTheme } from '../context/ThemeContext'
 
 function canUseWebGL() {
   try {
@@ -64,6 +65,8 @@ function ParticleSphere({
   const containerRef = useRef(null)
   const chapterRef = useRef(chapterIndex)
   const reducedRef = useRef(reducedMotion)
+  const uniformsRef = useRef(null)
+  const { theme } = useTheme()
   const [webglSupported] = useState(() =>
     typeof window !== 'undefined' ? canUseWebGL() : true,
   )
@@ -75,6 +78,17 @@ function ParticleSphere({
   useEffect(() => {
     reducedRef.current = reducedMotion
   }, [reducedMotion])
+
+  useEffect(() => {
+    const uniforms = uniformsRef.current
+    if (!uniforms) return
+    if (subtle) {
+      const isDark = theme === 'dark'
+      uniforms.uColorPrimary.value.set(isDark ? '#60a5fa' : '#3678e8')
+      uniforms.uColorAccent.value.set(isDark ? '#3678e8' : '#1646c8')
+      uniforms.uAlphaScale.value = isDark ? 0.52 : 0.34
+    }
+  }, [theme, subtle])
 
   useEffect(() => {
     if (!webglSupported) return undefined
@@ -149,6 +163,7 @@ function ParticleSphere({
       uColorPrimary: { value: new THREE.Color(subtle ? '#3678e8' : '#eaf2ff') },
       uColorAccent: { value: new THREE.Color(subtle ? '#1646c8' : '#3678e8') },
     }
+    uniformsRef.current = uniforms
 
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,

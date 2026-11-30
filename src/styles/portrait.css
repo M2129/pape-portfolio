@@ -11,9 +11,9 @@
 .portrait-stage__offset-frame {
   position: absolute;
   inset: 1.1rem -1rem -1rem 1.1rem;
-  border: 1.5px solid rgb(22 70 200 / 0.28);
+  border: 1.5px solid rgb(54 120 232 / 0.3);
   border-radius: var(--radius-lg);
-  background: var(--color-surface-tint);
+  background: var(--surface-tint);
   pointer-events: none;
   transform: translate3d(calc(var(--px) * -7px), calc(var(--py) * -7px), 0);
   transition:
@@ -22,7 +22,7 @@
 }
 
 .portrait-stage:hover .portrait-stage__offset-frame {
-  border-color: rgb(22 70 200 / 0.5);
+  border-color: rgb(54 120 232 / 0.55);
   transform: translate3d(calc(var(--px) * -10px + 3px), calc(var(--py) * -10px + 3px), 0);
 }
 
@@ -30,9 +30,9 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--color-border-light);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, var(--color-surface-white), var(--color-surface-tint));
+  background: linear-gradient(160deg, var(--surface-card), var(--surface-tint));
   box-shadow: var(--shadow-lg);
   transform: translate3d(calc(var(--px) * 4px), calc(var(--py) * 4px), 0);
   transition:
@@ -65,7 +65,7 @@
   width: 100%;
   height: 100%;
   text-align: center;
-  background: linear-gradient(145deg, var(--color-surface-tint), var(--color-surface-light));
+  background: linear-gradient(145deg, var(--surface-tint), var(--surface-alt));
 }
 
 .portrait-stage__initials {
@@ -73,7 +73,7 @@
   font-size: 3.5rem;
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .portrait-stage__fallback-note {
@@ -81,7 +81,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .portrait-stage__caption {
@@ -93,9 +93,9 @@
   justify-content: space-between;
   gap: 0.35rem 0.75rem;
   padding: 0.65rem 0.9rem;
-  border: 1px solid rgb(255 255 255 / 0.75);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: rgb(255 255 255 / 0.9);
+  background: var(--surface-glass-strong);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
   transition:
@@ -121,13 +121,13 @@
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-ink);
+  color: var(--text-primary);
 }
 
 .portrait-stage__caption-coords {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .portrait-compact {
@@ -135,9 +135,9 @@
   height: 3.5rem;
   flex-shrink: 0;
   overflow: hidden;
-  border: 1.5px solid var(--color-border-light);
+  border: 1.5px solid var(--border-subtle);
   border-radius: 50%;
-  background: var(--color-surface-tint);
+  background: var(--surface-tint);
   display: grid;
   place-items: center;
 }
@@ -153,7 +153,7 @@
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 @media (max-width: 960px) {

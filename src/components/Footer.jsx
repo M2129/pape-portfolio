@@ -7,7 +7,7 @@ import '../styles/footer.css'
 
 const socials = getContactChannels(site).filter((channel) => channel.kind === 'social')
 
-function Footer({ onOpenStory }) {
+function Footer() {
   const scrollToTop = (event) => {
     event.preventDefault()
     const prefersReduced =
@@ -40,13 +40,6 @@ function Footer({ onOpenStory }) {
                   </a>
                 </li>
               ))}
-              {onOpenStory && (
-                <li>
-                  <button type="button" className="footer__mode-link" onClick={onOpenStory}>
-                    The Story
-                  </button>
-                </li>
-              )}
             </ul>
           </nav>
 

@@ -16,22 +16,22 @@
   margin-top: 1.05rem;
   max-width: 40rem;
   font-size: var(--text-lg);
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .section--white {
-  background: var(--color-surface-white);
-  color: var(--color-text-on-light);
+  background: var(--surface-page);
+  color: var(--text-primary);
 }
 
 .section--light {
-  background: var(--color-surface-light);
-  color: var(--color-text-on-light);
+  background: var(--surface-alt);
+  color: var(--text-primary);
 }
 
 .section--navy {
   background: var(--color-navy);
-  color: var(--color-text-on-dark);
+  color: var(--text-on-brand);
 }
 
 .section--navy .section-heading__intro {
@@ -40,7 +40,7 @@
 
 .section--white .eyebrow,
 .section--light .eyebrow {
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .section--navy .eyebrow {
@@ -51,7 +51,7 @@
 .section-stack {
   position: relative;
   z-index: var(--stack-z, 2);
-  box-shadow: 0 -24px 56px rgb(16 43 92 / 0.11);
+  box-shadow: var(--shadow-stack);
   border-top-left-radius: clamp(1.25rem, 2.5vw, 2.25rem);
   border-top-right-radius: clamp(1.25rem, 2.5vw, 2.25rem);
 }
@@ -118,10 +118,11 @@
   font-size: 0.95rem;
 }
 
+.section--white .section-status,
 .section--light .section-status {
-  border: 1px solid var(--color-border-light);
-  background: var(--color-white);
-  color: var(--color-muted-on-light);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-muted);
 }
 
 .section--dark .section-status {

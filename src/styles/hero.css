@@ -7,9 +7,9 @@
   padding-top: calc(var(--header-height) + clamp(2.5rem, 5vh, 4rem));
   padding-bottom: clamp(4rem, 7vh, 5.5rem);
   background:
-    radial-gradient(circle at 82% 24%, rgb(54 120 232 / 0.1), transparent 44%),
-    radial-gradient(circle at 14% 78%, rgb(22 70 200 / 0.06), transparent 46%),
-    var(--color-surface-white);
+    radial-gradient(circle at 82% 24%, rgb(54 120 232 / 0.14), transparent 44%),
+    radial-gradient(circle at 14% 78%, rgb(22 70 200 / 0.08), transparent 46%),
+    var(--surface-page);
   overflow: hidden;
   z-index: 1;
 }
@@ -70,7 +70,7 @@
   font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.28rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: var(--color-navy);
+  color: var(--text-accent);
   margin-bottom: 0.65rem;
 }
 
@@ -79,7 +79,7 @@
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.035em;
-  color: var(--color-ink);
+  color: var(--text-primary);
   max-width: 12ch;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .hero__amp {
-  color: var(--color-accent);
+  color: var(--text-accent);
   font-weight: 600;
 }
 
@@ -126,7 +126,7 @@
   margin-top: 1.5rem;
   max-width: 34rem;
   font-size: var(--text-lg);
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .hero__actions {
@@ -140,7 +140,7 @@
 .hero__error {
   margin-top: 0.85rem;
   font-size: var(--text-sm);
-  color: #b91c1c;
+  color: var(--color-danger);
 }
 
 .hero__location {
@@ -152,11 +152,11 @@
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--text-muted);
 }
 
 .hero__location svg {
-  color: var(--color-accent);
+  color: var(--text-accent);
 }
 
 .hero__visual {
@@ -188,7 +188,7 @@
   font-size: 0.74rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--text-muted);
   opacity: 0;
   transform: translate3d(0, 10px, 0);
   transition:
@@ -204,8 +204,8 @@
 }
 
 .hero__scroll:hover {
-  color: var(--color-accent);
-  background: var(--color-surface-tint);
+  color: var(--text-accent);
+  background: var(--surface-tint);
 }
 
 .hero__scroll-svg {

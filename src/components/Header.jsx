@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Compass, Menu, Sparkles, X } from 'lucide-react'
+import { Menu, Sparkles, X } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 import { navigation } from '../data/navigation'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -8,7 +9,6 @@ import '../styles/header.css'
 const sectionIds = navigation.map((item) => item.id)
 
 function Header({
-  onOpenStory,
   reducedMotion,
   onToggleReducedMotion,
 }) {
@@ -88,21 +88,9 @@ function Header({
                   </a>
                 </li>
               ))}
-              {onOpenStory && (
-                <li className="header__action-item">
-                  <button
-                    type="button"
-                    className="header__mode-btn"
-                    onClick={() => {
-                      setMenuOpen(false)
-                      onOpenStory()
-                    }}
-                  >
-                    <Compass size={14} aria-hidden="true" />
-                    <span>The Story</span>
-                  </button>
-                </li>
-              )}
+              <li>
+                <ThemeToggle className="header__mode-btn header__mode-btn--icon" />
+              </li>
               {onToggleReducedMotion && (
                 <li>
                   <button
