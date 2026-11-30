@@ -31,11 +31,11 @@
 
 .section--navy {
   background: var(--color-navy);
-  color: var(--text-on-brand);
+  color: var(--color-text-on-dark);
 }
 
 .section--navy .section-heading__intro {
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(250 249 246 / 0.72);
 }
 
 .section--white .eyebrow,
@@ -44,16 +44,14 @@
 }
 
 .section--navy .eyebrow {
-  color: #93c5fd;
+  color: var(--color-accent);
 }
 
-/* Effet de superposition progressive (scroll stacking) sans blocage du scroll */
+/* Transition éditoriale sobre entre sections (sans cartes empilées ni ombres lourdes) */
 .section-stack {
   position: relative;
   z-index: var(--stack-z, 2);
-  box-shadow: var(--shadow-stack);
-  border-top-left-radius: clamp(1.25rem, 2.5vw, 2.25rem);
-  border-top-right-radius: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .reveal {

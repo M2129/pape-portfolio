@@ -39,10 +39,10 @@
 
 .field__control {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: 0.82rem 0.95rem;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  background: var(--surface-alt);
+  background: var(--surface-page);
   font: inherit;
   color: var(--text-primary);
   transition:
@@ -60,9 +60,9 @@ textarea.field__control {
 }
 
 .field__control:focus-visible {
-  border-color: var(--text-accent);
-  background: var(--surface-card);
-  outline: 2px solid var(--text-accent);
+  border-color: var(--color-accent);
+  background: var(--surface-elevated);
+  outline: 2px solid var(--color-accent);
   outline-offset: 1px;
 }
 

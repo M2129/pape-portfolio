@@ -9,6 +9,7 @@ import laravelIcon from '../assets/icons/laravel.svg'
 import mysqlIcon from '../assets/icons/mysql.svg'
 import nodeIcon from '../assets/icons/nodedotjs.svg'
 import phpIcon from '../assets/icons/php.svg'
+import postgresqlIcon from '../assets/icons/postgresql.svg'
 import reactIcon from '../assets/icons/react.svg'
 import sqliteIcon from '../assets/icons/sqlite.svg'
 import typescriptIcon from '../assets/icons/typescript.svg'
@@ -33,6 +34,7 @@ export const SKILL_ICON_OPTIONS = [
   { key: 'nodedotjs', label: 'Node.js', src: nodeIcon },
   { key: 'mysql', label: 'MySQL', src: mysqlIcon },
   { key: 'sqlite', label: 'SQLite', src: sqliteIcon },
+  { key: 'postgresql', label: 'PostgreSQL', src: postgresqlIcon },
   { key: 'git', label: 'Git', src: gitIcon },
   { key: 'github', label: 'GitHub', src: githubIcon },
   { key: 'docker', label: 'Docker', src: dockerIcon },

@@ -1,0 +1,116 @@
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  padding-block: clamp(1rem, 2.2vw, 1.75rem);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.marquee--salmon {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border-color: transparent;
+}
+
+.marquee--outline {
+  background: var(--surface-page);
+  color: var(--text-accent);
+}
+
+.marquee--ink {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: rgb(250 249 246 / 0.14);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll var(--marquee-duration, 36s) linear infinite;
+}
+
+.marquee--right .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee--slow {
+  --marquee-duration: 42s;
+}
+
+.marquee--medium {
+  --marquee-duration: 28s;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee.is-reduced .marquee__track {
+  animation: none;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  white-space: nowrap;
+}
+
+.marquee__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.marquee--size-lg {
+  padding-block: clamp(1.5rem, 3.2vw, 2.75rem);
+}
+
+.marquee--size-lg .marquee__text {
+  font-size: clamp(2.1rem, 4.8vw, 4.5rem);
+  letter-spacing: -0.03em;
+}
+
+.marquee--outline .marquee__text {
+  color: var(--color-accent);
+}
+
+.marquee__sep {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+  opacity: 0.55;
+}
+
+.marquee--ink .marquee__sep {
+  color: var(--color-accent);
+  opacity: 0.9;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

@@ -1,8 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
 import Header from './components/Header'
+import Marquee from './components/Marquee'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
-import { useReducedMotionPreference } from './hooks/useReducedMotionPreference'
 import AdminCv from './pages/AdminCv'
 import AdminEducations from './pages/AdminEducations'
 import AdminExperiences from './pages/AdminExperiences'
@@ -20,21 +20,47 @@ import Skills from './sections/Skills'
 import './App.css'
 
 function PublicPortfolio() {
-  const { reducedMotion, toggleReducedMotion } = useReducedMotionPreference()
-
   return (
     <>
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <Header
-        reducedMotion={reducedMotion}
-        onToggleReducedMotion={toggleReducedMotion}
-      />
+      <Header />
       <main id="contenu">
-        <Hero reducedMotion={reducedMotion} />
+        <Hero />
+        <Marquee
+          items={[
+            'Creative Development',
+            'Web & Mobile',
+            'Digital Experience',
+            'Clean Architecture',
+          ]}
+          variant="salmon"
+          direction="left"
+          speed="slow"
+          label="Domaines de création"
+        />
         <About />
-        <Skills />
         <Projects />
+        <Marquee
+          items={['React', 'TypeScript', 'Node.js', 'UI / UX', 'Mobile', 'Supabase']}
+          variant="outline"
+          direction="right"
+          speed="slow"
+          size="lg"
+          label="Technologies clés"
+        />
+        <Skills />
         <Method />
+        <Marquee
+          items={[
+            'Design with Purpose',
+            'Build with Passion',
+            'Dakar, Sénégal',
+          ]}
+          variant="ink"
+          direction="left"
+          speed="medium"
+          label="Philosophie"
+        />
         <Contact />
       </main>
       <Footer />

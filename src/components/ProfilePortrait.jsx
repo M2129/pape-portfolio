@@ -4,7 +4,6 @@ import '../styles/portrait.css'
 
 function ProfilePortrait({
   avatar,
-  reducedMotion = false,
   variant = 'hero',
 }) {
   const stageRef = useRef(null)
@@ -13,7 +12,12 @@ function ProfilePortrait({
   const showImage = Boolean(avatar?.url) && !imageError
 
   const handlePointerMove = (event) => {
-    if (reducedMotion || !stageRef.current) return
+    if (
+      !stageRef.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return
+    }
     const rect = stageRef.current.getBoundingClientRect()
     const nx = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1
     const ny = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1
@@ -29,7 +33,7 @@ function ProfilePortrait({
 
   if (variant === 'compact') {
     return (
-      <div className={`portrait-compact ${reducedMotion ? 'is-reduced' : ''}`}>
+      <div className="portrait-compact">
         {showImage ? (
           <img
             className="portrait-compact__img"
@@ -50,7 +54,7 @@ function ProfilePortrait({
   return (
     <figure
       ref={stageRef}
-      className={`portrait-stage ${reducedMotion ? 'is-reduced' : ''}`}
+      className="portrait-stage"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label={showImage ? `Portrait de ${site.name}` : undefined}

@@ -9,6 +9,7 @@ import laravel from '../assets/icons/laravel.svg'
 import mysql from '../assets/icons/mysql.svg'
 import node from '../assets/icons/nodedotjs.svg'
 import php from '../assets/icons/php.svg'
+import postgresql from '../assets/icons/postgresql.svg'
 import react from '../assets/icons/react.svg'
 import sqlite from '../assets/icons/sqlite.svg'
 import typescript from '../assets/icons/typescript.svg'
@@ -45,6 +46,7 @@ export const skillCategories = [
     items: [
       { name: 'MySQL', icon: mysql },
       { name: 'SQLite', icon: sqlite },
+      { name: 'PostgreSQL', icon: postgresql },
     ],
   },
   {

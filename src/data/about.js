@@ -1,7 +1,6 @@
 // Contenu éditorial de la section À propos — sans répétition du Hero ni du parcours détaillé.
 export const aboutParagraphs = [
-  "Basé à Dakar, je conçois et développe des applications web et mobiles pensées pour répondre à des usages concrets, avec une attention particulière portée à la clarté des interfaces et à la fiabilité technique.",
-  "J'aborde chaque projet en partant du besoin réel des utilisateurs afin de bâtir des produits numériques sobres, rapides et maintenables, tout en continuant d'approfondir mes compétences sur des architectures modernes.",
+  "Développeur Full-stack, je conçois des applications performantes et des interfaces intuitives. De la conception au développement, jusqu'au déploiement, je transforme les besoins en solutions numériques concrètes.",
 ]
 
 // Conservé pour compatibilité avec src/services/adminProfile.js (non affiché sur la page publique).
@@ -12,7 +11,7 @@ export const aboutStats = [
   { value: '4', label: 'Projets présentés dans ce portfolio' },
 ]
 
-// `icon` correspond à un nom d'icône Lucide, résolu dans About.jsx et Method.jsx.
+// `icon` correspond à un nom d'icône Lucide, résolu dans Method.jsx et adminProfile.js.
 export const aboutInterests = [
   {
     icon: 'Globe',

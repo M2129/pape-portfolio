@@ -35,28 +35,26 @@
   background: var(--color-accent);
   color: var(--text-on-brand);
   font-weight: 600;
-  box-shadow: 0 8px 22px rgb(22 70 200 / 0.22);
 }
 
 .btn--primary:hover {
   background: var(--color-accent-strong);
-  box-shadow: 0 12px 28px rgb(16 43 92 / 0.28);
   transform: translateY(-1px);
 }
 
 .btn--outline {
-  background: var(--surface-card);
-  border-color: var(--border-subtle);
+  background: transparent;
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
 .btn--outline:hover {
-  border-color: var(--text-accent);
+  border-color: var(--color-accent);
   background: var(--surface-tint);
-  color: var(--text-accent);
+  color: var(--text-primary);
 }
 
-/* Variante outline sur fond bleu profond / sombre */
+/* Variante outline sur fond sombre (#191919) */
 .section--navy .btn--outline,
 .section--dark .btn--outline {
   background: transparent;
@@ -66,7 +64,7 @@
 
 .section--navy .btn--outline:hover,
 .section--dark .btn--outline:hover {
-  border-color: var(--color-white);
-  background: rgb(255 255 255 / 0.1);
+  border-color: var(--color-accent);
+  background: rgb(242 140 130 / 0.14);
   color: var(--color-white);
 }

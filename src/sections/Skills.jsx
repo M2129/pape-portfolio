@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CircleAlert, LoaderCircle } from 'lucide-react'
 import Reveal from '../components/Reveal'
-import SectionHeading from '../components/SectionHeading'
 import SkillCard from '../components/SkillCard'
 import { usePublicSectionData } from '../hooks/usePublicSectionData'
 import {
@@ -51,27 +50,27 @@ function Skills() {
   return (
     <section
       id="competences"
-      className="section section--white section-stack skills"
-      style={{ '--stack-z': 3 }}
+      className="section section--white skills"
       aria-labelledby="skills-title"
     >
       <div className="container">
-        <div className="skills__top">
-          <Reveal>
-            <SectionHeading
-              id="skills-title"
-              eyebrow="03 · Compétences"
-              title={
-                <>
-                  Savoir-faire <span className="skills__title-accent">technique.</span>
-                </>
-              }
-              intro="Technologies organisées par domaine, avec indication des outils en cours d'apprentissage et de leur lien avec mes réalisations."
-            />
+        <div className="skills__header">
+          <Reveal className="skills__heading-group">
+            <p className="eyebrow">03 · Compétences</p>
+            <h2 id="skills-title" className="skills__title">
+              Stack <span className="editorial-serif skills__serif">technique</span>
+            </h2>
+            <p className="skills__intro">
+              Frontend · Backend · Database · Tools
+            </p>
           </Reveal>
 
           {!loading && !error && skillCategories.length > 1 && (
-            <div className="skills__tabs" role="tablist" aria-label="Filtrer par catégorie de compétences">
+            <div
+              className="skills__tabs"
+              role="tablist"
+              aria-label="Filtrer par catégorie de compétences"
+            >
               <button
                 type="button"
                 role="tab"
@@ -117,41 +116,42 @@ function Skills() {
             <span>Aucune compétence publiée pour le moment.</span>
           </div>
         ) : (
-          <div className="skills__rows">
-            {visibleCategories.map((category, index) => (
-              <section
-                key={category.id}
-                className="skill-row"
-                aria-labelledby={`skills-${category.id}`}
-              >
-                <div className="skill-row__head">
-                  <span className="skill-row__num">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 id={`skills-${category.id}`} className="skill-row__title">
-                    {category.title}
-                  </h3>
-                  <span className="skill-row__count">
-                    {(category.items ?? []).length}{' '}
-                    {(category.items ?? []).length > 1 ? 'outils' : 'outil'}
-                  </span>
-                </div>
-
-                <ul
-                  key={`${selectedCategory}-${category.id}`}
-                  className="skill-row__grid"
+          <div className="skills__groups">
+            {visibleCategories.map((category, catIdx) => {
+              const items = category.items ?? []
+              return (
+                <Reveal
+                  key={category.id}
+                  variant="fade-up"
+                  delay={Math.min(catIdx * 60, 180)}
+                  className="skills-group"
                 >
-                  {(category.items ?? []).map((skill, skillIndex) => (
-                    <SkillCard
-                      key={skill.id || skill.name}
-                      index={skillIndex + 1}
-                      name={skill.name}
-                      icon={skill.icon}
-                      status={skill.status}
-                      relatedProjects={projectsByTech.get(normalizeTechName(skill.name)) ?? []}
-                    />
-                  ))}
-                </ul>
-              </section>
-            ))}
+                  <div className="skills-group__aside">
+                    <h3 className="skills-group__title">{category.title}</h3>
+                    <span className="skills-group__count">
+                      {String(items.length).padStart(2, '0')} outils
+                    </span>
+                  </div>
+
+                  <ul className="skills-list">
+                    {items.map((skill, idx) => {
+                      const related =
+                        projectsByTech.get(normalizeTechName(skill.name)) ?? []
+                      return (
+                        <SkillCard
+                          key={skill.id ?? skill.name}
+                          index={idx + 1}
+                          name={skill.name}
+                          icon={skill.icon}
+                          status={skill.status}
+                          relatedProjects={related}
+                        />
+                      )
+                    })}
+                  </ul>
+                </Reveal>
+              )
+            })}
           </div>
         )}
       </div>

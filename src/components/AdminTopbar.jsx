@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Briefcase, FileText, FolderKanban, GraduationCap, Layers, LoaderCircle, LogOut, Mail, User } from 'lucide-react'
-import ThemeToggle from './ThemeToggle'
 import { site } from '../data/site'
 import { signOutAdmin } from '../services/adminAuth'
 
@@ -98,8 +97,6 @@ function AdminTopbar({ activeSection, onSignOutError }) {
         </nav>
 
         <div className="admin-topbar__actions">
-          <ThemeToggle className="admin-action-btn admin-action-btn--icon" />
-
           <Link to="/" className="admin-action-btn">
             <ArrowLeft size={16} aria-hidden="true" />
             <span>Portfolio public</span>

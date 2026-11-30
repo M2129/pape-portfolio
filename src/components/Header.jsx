@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Menu, Sparkles, X } from 'lucide-react'
-import ThemeToggle from './ThemeToggle'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navigation } from '../data/navigation'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
 import '../styles/header.css'
 
 const sectionIds = navigation.map((item) => item.id)
+const navLinks = navigation.filter(
+  (item) => item.id !== 'accueil' && item.id !== 'contact',
+)
 
-function Header({
-  reducedMotion,
-  onToggleReducedMotion,
-}) {
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(sectionIds)
@@ -44,19 +43,24 @@ function Header({
   const scrollToTop = (event) => {
     event.preventDefault()
     setMenuOpen(false)
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({
       top: 0,
-      behavior: reducedMotion ? 'auto' : 'smooth',
+      behavior: prefersReduced ? 'auto' : 'smooth',
     })
   }
 
   return (
-    <header className={`header ${scrolled ? 'header--compact' : ''} ${menuOpen ? 'header--menu-open' : ''}`}>
+    <header
+      className={`header ${scrolled ? 'header--compact' : ''} ${menuOpen ? 'header--menu-open' : ''}`}
+    >
       <div className="header__bar">
         <div className="header__inner container">
           <a className="header__brand" href="#accueil" onClick={scrollToTop}>
-            <span className="header__mark" aria-hidden="true">PM</span>
             <span className="header__name">{site.name}</span>
+            <span className="header__dot" aria-hidden="true" />
           </a>
 
           <button
@@ -67,7 +71,7 @@ function Header({
             aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
 
           <nav
@@ -75,37 +79,35 @@ function Header({
             className={`header__nav ${menuOpen ? 'is-open' : ''}`}
             aria-label="Navigation principale"
           >
-            <ul>
-              {navigation.map((item) => (
+            <ul className="header__links">
+              {navLinks.map((item, idx) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={active === item.id ? 'is-active' : ''}
+                    className={`header__link ${active === item.id ? 'is-active' : ''}`}
                     aria-current={active === item.id ? 'true' : undefined}
-                    onClick={item.id === 'accueil' ? scrollToTop : () => setMenuOpen(false)}
+                    onClick={() => setMenuOpen(false)}
                   >
-                    {item.label}
+                    <span className="header__link-index" aria-hidden="true">
+                      0{idx + 1}
+                    </span>
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
-              <li>
-                <ThemeToggle className="header__mode-btn header__mode-btn--icon" />
-              </li>
-              {onToggleReducedMotion && (
-                <li>
-                  <button
-                    type="button"
-                    className="header__mode-btn header__mode-btn--icon"
-                    onClick={onToggleReducedMotion}
-                    aria-pressed={reducedMotion}
-                    aria-label={reducedMotion ? 'Activer les animations' : 'Réduire les animations'}
-                    title={reducedMotion ? 'Animations réduites' : 'Animations actives'}
-                  >
-                    <Sparkles size={14} aria-hidden="true" />
-                  </button>
-                </li>
-              )}
             </ul>
+
+            <div className="header__utilities">
+              <a
+                href="#contact"
+                className={`header__cta ${active === 'contact' ? 'is-active' : ''}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className="header__status-dot" aria-hidden="true" />
+                <span>Contact</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
           </nav>
         </div>
       </div>

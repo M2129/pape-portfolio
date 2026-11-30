@@ -5,12 +5,7 @@
   justify-content: center;
   padding-block: 3rem;
   background: var(--color-navy);
-  color: var(--text-on-brand);
-}
-
-[data-theme='dark'] .admin-screen {
-  background: var(--surface-page);
-  color: var(--text-primary);
+  color: var(--color-text-on-dark);
 }
 
 .admin-loader {
@@ -48,16 +43,12 @@
   align-items: center;
   gap: 0.5rem;
   font-size: var(--text-sm);
-  color: rgb(255 255 255 / 0.78);
+  color: rgb(250 249 246 / 0.78);
   transition: color var(--duration) var(--ease);
 }
 
-[data-theme='dark'] .admin-back-link {
-  color: var(--text-muted);
-}
-
 .admin-back-link:hover {
-  color: #93c5fd;
+  color: var(--color-accent);
 }
 
 .admin-card {
@@ -121,14 +112,8 @@
 
 .admin-topbar {
   background: var(--color-navy);
-  color: var(--text-on-brand);
+  color: var(--color-text-on-dark);
   border-bottom: 1px solid var(--color-border-dark);
-}
-
-[data-theme='dark'] .admin-topbar {
-  background: var(--surface-card);
-  color: var(--text-primary);
-  border-bottom-color: var(--border-subtle);
 }
 
 .admin-topbar__inner {
@@ -222,14 +207,8 @@
 
 .admin-topbar .admin-action-btn {
   border-color: var(--color-border-dark);
-  background: rgb(255 255 255 / 0.1);
-  color: var(--text-on-brand);
-}
-
-[data-theme='dark'] .admin-topbar .admin-action-btn {
-  border-color: var(--border-subtle);
-  background: var(--surface-alt);
-  color: var(--text-primary);
+  background: rgb(250 249 246 / 0.1);
+  color: var(--color-text-on-dark);
 }
 
 .admin-action-btn:hover:not(:disabled) {
@@ -483,35 +462,21 @@
   font-family: var(--font-display);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: rgb(255 255 255 / 0.78);
+  color: rgb(250 249 246 / 0.78);
   transition:
     color var(--duration) var(--ease),
     background-color var(--duration) var(--ease),
     border-color var(--duration) var(--ease);
 }
 
-[data-theme='dark'] .admin-nav-link {
-  color: var(--text-muted);
-}
-
 .admin-nav-link:hover {
-  color: var(--text-on-brand);
-}
-
-[data-theme='dark'] .admin-nav-link:hover {
-  color: var(--text-primary);
+  color: var(--color-text-on-dark);
 }
 
 .admin-nav-link.is-active {
   border-color: var(--color-border-dark);
-  background: rgb(255 255 255 / 0.14);
-  color: #93c5fd;
-}
-
-[data-theme='dark'] .admin-nav-link.is-active {
-  border-color: var(--border-subtle);
-  background: var(--surface-tint);
-  color: var(--text-accent);
+  background: rgb(250 249 246 / 0.14);
+  color: var(--color-accent);
 }
 
 .admin-header__actions {

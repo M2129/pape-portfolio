@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, CircleAlert, LoaderCircle, Lock } from 'lucide-react'
 import Button from '../components/Button'
 import FormField from '../components/FormField'
-import ThemeToggle from '../components/ThemeToggle'
 import { site } from '../data/site'
 import { getVerifiedAdminSession, signInAdmin } from '../services/adminAuth'
 import '../styles/admin.css'
@@ -123,7 +122,6 @@ function AdminLogin() {
             <ArrowLeft size={16} aria-hidden="true" />
             <span>Retour au portfolio</span>
           </Link>
-          <ThemeToggle className="admin-action-btn admin-action-btn--icon" />
         </div>
 
         <section className="admin-card" aria-labelledby="admin-login-title">
