@@ -8,17 +8,28 @@
 }
 
 .header__bar {
+  position: relative;
   width: 100%;
   height: var(--header-height);
   margin-inline: auto;
-  background: rgb(255 255 255 / 0.62);
-  border-bottom: 1px solid rgb(220 230 245 / 0.5);
-  backdrop-filter: blur(12px);
   pointer-events: auto;
   transition:
     width 0.48s var(--ease-editorial),
     max-width 0.48s var(--ease-editorial),
-    height 0.48s var(--ease-editorial),
+    height 0.48s var(--ease-editorial);
+}
+
+/* Le flou vit sur ::before pour ne pas créer de containing block qui piège le menu mobile fixed */
+.header__bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgb(255 255 255 / 0.62);
+  border-bottom: 1px solid rgb(220 230 245 / 0.5);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  transition:
     border-radius 0.48s var(--ease-editorial),
     background-color 0.4s var(--ease-editorial),
     border-color 0.4s var(--ease-editorial),
@@ -32,6 +43,9 @@
 .header--compact .header__bar {
   max-width: calc(var(--container) + 0.5rem);
   height: var(--header-height-compact);
+}
+
+.header--compact .header__bar::before {
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-pill);
   background: rgb(255 255 255 / 0.94);
@@ -40,6 +54,8 @@
 }
 
 .header__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -172,13 +188,24 @@
     padding: 0.5rem 0.75rem 0;
   }
 
+  .header__brand,
+  .header__toggle {
+    position: relative;
+    z-index: 2;
+  }
+
   .header__toggle {
     display: grid;
+  }
+
+  .header--menu-open .header__bar::before {
+    background: rgb(255 255 255 / 0.98);
   }
 
   .header__nav {
     position: fixed;
     inset: var(--header-height) 0 0;
+    z-index: 1;
     padding: 1.5rem var(--gutter) 2.5rem;
     background: rgb(255 255 255 / 0.98);
     backdrop-filter: blur(18px);
@@ -194,7 +221,7 @@
   }
 
   .header--compact .header__nav {
-    inset: calc(var(--header-height-compact) + 0.75rem) 0 0;
+    inset: calc(var(--header-height-compact) + 0.5rem) 0 0;
   }
 
   .header__nav.is-open {
