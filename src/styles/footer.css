@@ -28,16 +28,22 @@
 }
 
 .footer__nav a,
-.footer__socials a {
+.footer__socials a,
+.footer__mode-link {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: #c4c8d0;
+  cursor: pointer;
   transition: color var(--duration) var(--ease);
 }
 
 .footer__nav a:hover,
 .footer__socials a:hover,
+.footer__mode-link:hover,
 .footer__to-top:hover {
   color: var(--color-accent-soft);
 }
@@ -61,7 +67,7 @@
   gap: 0.5rem;
   padding: 0.5rem 1rem;
   border: 1px solid var(--color-border-dark);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   color: var(--color-text-on-dark);
   transition:
     color var(--duration) var(--ease),

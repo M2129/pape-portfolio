@@ -7,14 +7,14 @@ import '../styles/footer.css'
 
 const socials = getContactChannels(site).filter((channel) => channel.kind === 'social')
 
-function Footer() {
+function Footer({ onOpenStory, onReturnEntry }) {
   return (
     <footer className="footer section--dark">
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
             <p className="footer__name">{site.name}</p>
-            <p className="footer__role">{site.role}</p>
+            <p className="footer__role">{site.role} · {site.location}</p>
           </div>
 
           <nav className="footer__nav" aria-label="Navigation du pied de page">
@@ -24,6 +24,20 @@ function Footer() {
                   <a href={`#${item.id}`}>{item.label}</a>
                 </li>
               ))}
+              {onOpenStory && (
+                <li>
+                  <button type="button" className="footer__mode-link" onClick={onOpenStory}>
+                    The Story
+                  </button>
+                </li>
+              )}
+              {onReturnEntry && (
+                <li>
+                  <button type="button" className="footer__mode-link" onClick={onReturnEntry}>
+                    Entrée
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
 

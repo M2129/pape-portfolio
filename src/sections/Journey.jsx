@@ -64,8 +64,12 @@ function Journey() {
                     {group.title}
                   </h3>
                   <ol className="timeline">
-                    {group.items.map((item) => (
-                      <TimelineItem key={item.id ?? item.title} {...item} />
+                    {group.items.map((item, itemIndex) => (
+                      <TimelineItem
+                        key={item.id ?? item.title}
+                        code={`${group.id === 'formation' ? 'F' : 'E'}·${String(itemIndex + 1).padStart(2, '0')}`}
+                        {...item}
+                      />
                     ))}
                   </ol>
                 </Reveal>

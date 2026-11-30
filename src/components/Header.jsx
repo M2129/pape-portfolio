@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Compass, Menu, Sparkles, X } from 'lucide-react'
 import { navigation } from '../data/navigation'
 import { site } from '../data/site'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -7,7 +7,12 @@ import '../styles/header.css'
 
 const sectionIds = navigation.map((item) => item.id)
 
-function Header() {
+function Header({
+  onOpenStory,
+  onReturnEntry,
+  reducedMotion,
+  onToggleReducedMotion,
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(sectionIds)
@@ -76,6 +81,49 @@ function Header() {
                 </a>
               </li>
             ))}
+            {onOpenStory && (
+              <li>
+                <button
+                  type="button"
+                  className="header__mode-btn"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onOpenStory()
+                  }}
+                >
+                  <Compass size={15} aria-hidden="true" />
+                  <span>The Story</span>
+                </button>
+              </li>
+            )}
+            {onReturnEntry && (
+              <li>
+                <button
+                  type="button"
+                  className="header__mode-btn header__mode-btn--ghost"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onReturnEntry()
+                  }}
+                >
+                  <span>Entrée</span>
+                </button>
+              </li>
+            )}
+            {onToggleReducedMotion && (
+              <li>
+                <button
+                  type="button"
+                  className="header__mode-btn header__mode-btn--ghost"
+                  onClick={onToggleReducedMotion}
+                  aria-pressed={reducedMotion}
+                  aria-label={reducedMotion ? 'Activer les animations' : 'Réduire les animations'}
+                  title={reducedMotion ? 'Animations réduites' : 'Animations actives'}
+                >
+                  <Sparkles size={14} aria-hidden="true" />
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </div>

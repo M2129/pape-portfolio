@@ -1,7 +1,10 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
+import EntryExperience from './components/EntryExperience'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
+import StoryExperience from './components/StoryExperience'
+import { useReducedMotionPreference } from './hooks/useReducedMotionPreference'
 import AdminCv from './pages/AdminCv'
 import AdminEducations from './pages/AdminEducations'
 import AdminExperiences from './pages/AdminExperiences'
@@ -19,19 +22,65 @@ import Skills from './sections/Skills'
 import './App.css'
 
 function PublicPortfolio() {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { reducedMotion, toggleReducedMotion } = useReducedMotionPreference()
+  const mode = searchParams.get('v')
+
+  const openSite = () => setSearchParams({ v: 'site' })
+  const openStory = () => setSearchParams({ v: 'story' })
+  const openEntry = () => setSearchParams({})
+  const openSiteContact = () => {
+    setSearchParams({ v: 'site' })
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.getElementById('contact')?.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        })
+      }, 60)
+    })
+  }
+
+  if (mode === 'story') {
+    return (
+      <StoryExperience
+        onSwitchToSite={openSite}
+        onSwitchToContact={openSiteContact}
+        onReturnEntry={openEntry}
+        reducedMotion={reducedMotion}
+        onToggleReducedMotion={toggleReducedMotion}
+      />
+    )
+  }
+
+  if (mode !== 'site') {
+    return (
+      <EntryExperience
+        onSelectSite={openSite}
+        onSelectStory={openStory}
+        reducedMotion={reducedMotion}
+        onToggleReducedMotion={toggleReducedMotion}
+      />
+    )
+  }
+
   return (
     <>
       <a className="skip-link" href="#contenu">Aller au contenu</a>
-      <Header />
+      <Header
+        onOpenStory={openStory}
+        onReturnEntry={openEntry}
+        reducedMotion={reducedMotion}
+        onToggleReducedMotion={toggleReducedMotion}
+      />
       <main id="contenu">
-        <Hero />
+        <Hero reducedMotion={reducedMotion} />
         <About />
         <Skills />
         <Projects />
         <Journey />
         <Contact />
       </main>
-      <Footer />
+      <Footer onOpenStory={openStory} onReturnEntry={openEntry} />
     </>
   )
 }
