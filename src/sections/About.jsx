@@ -19,10 +19,9 @@ function About() {
       <div className="container">
         <div className="about__grid">
           <Reveal className="about__editorial" variant="reveal-left">
-            <p className="eyebrow">01 · À propos</p>
+            <p className="eyebrow">02 · À propos</p>
             <h2 id="about-title" className="about__title">
-              Du concept au concret,{' '}
-              <span className="editorial-serif about__serif">des solutions pensées pour durer.</span>
+              Moi, c&apos;est <span className="editorial-serif about__serif">Pape.</span>
             </h2>
 
             <div className="about__prose">

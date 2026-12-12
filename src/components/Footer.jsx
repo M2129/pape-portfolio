@@ -20,7 +20,7 @@ function Footer() {
   }
 
   return (
-    <footer className="footer section--navy">
+    <footer className="footer">
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">

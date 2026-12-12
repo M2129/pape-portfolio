@@ -11,7 +11,7 @@ function Method() {
     >
       <div className="container">
         <Reveal className="method__header">
-          <p className="eyebrow">04 · Approche</p>
+          <p className="eyebrow">03 · Approche</p>
           <h2 id="method-title" className="method__title">
             Approche<span className="editorial-serif method__serif">.</span>
           </h2>

@@ -1,8 +1,9 @@
 export const navigation = [
   { id: 'accueil', label: 'Accueil' },
-  { id: 'a-propos', label: 'À propos' },
   { id: 'projets', label: 'Projets' },
-  { id: 'competences', label: 'Compétences' },
+  { id: 'a-propos', label: 'À propos' },
   { id: 'methode', label: 'Approche' },
+  { id: 'parcours', label: 'Parcours' },
+  { id: 'competences', label: 'Stack' },
   { id: 'contact', label: 'Contact' },
 ]

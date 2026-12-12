@@ -48,7 +48,7 @@
 }
 
 .timeline-item:hover {
-  border-bottom-color: rgb(217 119 87 / 0.45);
+  border-bottom-color: var(--color-accent);
 }
 
 .timeline-item__marker {

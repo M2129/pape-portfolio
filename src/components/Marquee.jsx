@@ -2,7 +2,7 @@ import '../styles/marquee.css'
 
 function Marquee({
   items = [],
-  variant = 'salmon',
+  variant = 'paper',
   direction = 'left',
   speed = 'slow',
   size = 'md',
@@ -15,7 +15,7 @@ function Marquee({
       <span key={`${prefix}-${idx}`} className="marquee__item">
         <span className="marquee__text">{item}</span>
         <span className="marquee__sep" aria-hidden="true">
-          —
+          ●
         </span>
       </span>
     ))

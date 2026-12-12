@@ -3,6 +3,8 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import Marquee from './components/Marquee'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
+import SectionRail from './components/SectionRail'
+import { aboutParagraphs } from './data/about'
 import AdminCv from './pages/AdminCv'
 import AdminEducations from './pages/AdminEducations'
 import AdminExperiences from './pages/AdminExperiences'
@@ -14,6 +16,7 @@ import AdminSkills from './pages/AdminSkills'
 import About from './sections/About'
 import Contact from './sections/Contact'
 import Hero from './sections/Hero'
+import Journey from './sections/Journey'
 import Method from './sections/Method'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
@@ -24,24 +27,32 @@ function PublicPortfolio() {
     <>
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <Header />
+      <SectionRail />
       <main id="contenu">
         <Hero />
+        <section id="intro" className="section intro" aria-label="Présentation">
+          <div className="container">
+            <p className="intro__text">{aboutParagraphs[0]}</p>
+          </div>
+        </section>
         <Marquee
           items={[
-            'Creative Development',
+            'Full-stack Development',
             'Web & Mobile',
-            'Digital Experience',
             'Clean Architecture',
+            'UI / UX',
           ]}
-          variant="salmon"
+          variant="paper"
           direction="left"
           speed="slow"
           label="Domaines de création"
         />
-        <About />
         <Projects />
+        <About />
+        <Method />
+        <Journey />
         <Marquee
-          items={['React', 'TypeScript', 'Node.js', 'UI / UX', 'Mobile', 'Supabase']}
+          items={['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Laravel', 'Supabase']}
           variant="outline"
           direction="right"
           speed="slow"
@@ -49,17 +60,18 @@ function PublicPortfolio() {
           label="Technologies clés"
         />
         <Skills />
-        <Method />
         <Marquee
           items={[
-            'Design with Purpose',
-            'Build with Passion',
+            'Analyze',
+            'Design',
+            'Develop',
+            'Deploy',
             'Dakar, Sénégal',
           ]}
           variant="ink"
           direction="left"
           speed="medium"
-          label="Philosophie"
+          label="Approche"
         />
         <Contact />
       </main>

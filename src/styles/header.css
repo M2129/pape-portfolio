@@ -36,6 +36,61 @@
     box-shadow 0.48s var(--ease-editorial);
 }
 
+/* Sur le hero photo, le chrome reste léger pour laisser respirer l'image. */
+.header--over-hero .header__bar::before {
+  background: linear-gradient(180deg, rgb(0 20 22 / 0.42), rgb(0 20 22 / 0.08));
+  border-bottom-color: rgb(238 250 244 / 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.header--over-hero .header__brand,
+.header--over-hero .header__link,
+.header--over-hero .header__cta {
+  color: rgb(243 251 246 / 0.92);
+}
+
+.header--over-hero .header__link:hover,
+.header--over-hero .header__link.is-active {
+  color: #ffffff;
+}
+
+.header--over-hero .header__link::after {
+  background: #7ee1c9;
+}
+
+.header--over-hero .header__dot,
+.header--over-hero .header__status-dot {
+  background: #7ee1c9;
+}
+
+.header--over-hero .header__cta {
+  border-color: rgb(238 250 244 / 0.42);
+  background: rgb(0 24 25 / 0.18);
+}
+
+.header--over-hero .header__cta:hover,
+.header--over-hero .header__cta.is-active {
+  border-color: #7ee1c9;
+  background: #7ee1c9;
+  color: #08201f;
+}
+
+.header--over-hero .header__cta:hover .header__status-dot,
+.header--over-hero .header__cta.is-active .header__status-dot {
+  background: #08201f;
+}
+
+.header--over-hero .theme-toggle {
+  border-color: rgb(238 250 244 / 0.4);
+  background: rgb(0 24 25 / 0.2);
+  color: #f3fbf6;
+}
+
+.header--over-hero .theme-toggle:hover {
+  border-color: #7ee1c9;
+  background: rgb(0 24 25 / 0.48);
+}
+
 .header--compact {
   padding: 0.75rem var(--gutter) 0;
 }
@@ -221,6 +276,26 @@
 
   .header--menu-open .header__bar::before {
     background: var(--surface-glass-strong);
+  }
+
+  .header--menu-open .theme-toggle {
+    border-color: var(--border-subtle);
+    background: var(--surface-card);
+    color: var(--text-primary);
+  }
+
+  .header--menu-open .header__link {
+    color: var(--text-primary);
+  }
+
+  .header--menu-open .header__cta {
+    border-color: var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+  }
+
+  .header--menu-open .header__status-dot {
+    background: var(--color-accent);
   }
 
   .header__nav {

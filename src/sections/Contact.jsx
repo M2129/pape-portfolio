@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, Download } from 'lucide-react'
 import Button from '../components/Button'
 import ChannelIcon from '../components/ChannelIcon'
 import ContactForm from '../components/ContactForm'
+import InkPoolCanvas from '../components/InkPoolCanvas'
 import Reveal from '../components/Reveal'
 import { getContactChannels } from '../data/contact'
 import { site } from '../data/site'
@@ -16,6 +17,7 @@ import '../styles/contact.css'
 const channels = getContactChannels(site)
 
 function Contact() {
+  const contactRef = useRef(null)
   const { items: cv } = usePublicSectionData(fetchPublicCv, null)
   const [downloadingCv, setDownloadingCv] = useState(false)
   const [cvError, setCvError] = useState('')
@@ -40,12 +42,15 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="section section--white contact"
+      ref={contactRef}
+      className="section section--white pool contact"
       aria-labelledby="contact-title"
     >
-      <div className="container">
+      <InkPoolCanvas containerRef={contactRef} variant="contact" />
+
+      <div className="container contact__container">
         <Reveal className="contact__header">
-          <p className="eyebrow">05 · Contact</p>
+          <p className="eyebrow">06 · Contact</p>
           <h2 id="contact-title" className="contact__title">
             Contact<span className="editorial-serif contact__serif">.</span>
           </h2>

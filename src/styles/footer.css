@@ -1,8 +1,10 @@
 .footer {
   position: relative;
   z-index: 7;
-  padding-block: clamp(3.5rem, 6vw, 5rem) 2.5rem;
-  border-top: 1px solid var(--color-border-dark);
+  padding-block: clamp(3rem, 6vw, 4.5rem) 2.25rem;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .footer__top {
@@ -10,22 +12,22 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
   gap: 2rem 3rem;
   align-items: start;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--color-border-dark);
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .footer__name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--color-text-on-dark);
+  color: var(--text-primary);
 }
 
 .footer__role {
-  margin-top: 0.4rem;
+  margin-top: 0.35rem;
   font-size: 0.9rem;
-  color: rgb(250 249 246 / 0.68);
+  color: var(--text-muted);
 }
 
 .footer__nav ul {
@@ -36,12 +38,12 @@
 
 .footer__nav a {
   font-size: 0.9rem;
-  color: rgb(250 249 246 / 0.78);
+  color: var(--text-secondary);
   transition: color var(--duration-fast) var(--ease);
 }
 
 .footer__nav a:hover {
-  color: var(--color-accent);
+  color: var(--text-primary);
 }
 
 .footer__socials {
@@ -55,10 +57,10 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.9rem;
-  border: 1px solid var(--color-border-dark);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
   font-size: 0.85rem;
-  color: var(--color-text-on-dark);
+  color: var(--text-primary);
   transition:
     border-color var(--duration-fast) var(--ease),
     background-color var(--duration-fast) var(--ease),
@@ -66,9 +68,9 @@
 }
 
 .footer__socials a:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-ink);
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--surface-page);
 }
 
 .footer__bottom {
@@ -79,7 +81,7 @@
   gap: 1rem;
   padding-top: 1.75rem;
   font-size: 0.85rem;
-  color: rgb(250 249 246 / 0.64);
+  color: var(--text-muted);
 }
 
 .footer__to-top {
@@ -87,9 +89,9 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.95rem;
-  border: 1px solid var(--color-border-dark);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
-  color: var(--color-text-on-dark);
+  color: var(--text-primary);
   font-size: 0.82rem;
   transition:
     border-color var(--duration-fast) var(--ease),
@@ -98,9 +100,9 @@
 }
 
 .footer__to-top:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-ink);
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--surface-page);
 }
 
 @media (max-width: 900px) {

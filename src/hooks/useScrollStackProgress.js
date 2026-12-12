@@ -15,8 +15,15 @@ export function useScrollStackProgress(
     if (!el || typeof window === 'undefined') return undefined
 
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const setProgress = (progress) => {
+      el.style.setProperty(cssVar, progress.toFixed(4))
+      el.style.setProperty('--stack-visual-scale', (1 + progress * 0.045).toFixed(4))
+      el.style.setProperty('--stack-visual-y', `${(-progress * 18).toFixed(2)}px`)
+      el.style.setProperty('--stack-visual-opacity', `${(1 - progress * 0.14).toFixed(4)}`)
+    }
+
     if (!enabled || mqReduced.matches) {
-      el.style.setProperty(cssVar, '0')
+      setProgress(0)
       return undefined
     }
 
@@ -25,21 +32,17 @@ export function useScrollStackProgress(
     const update = () => {
       rafId = 0
       if (window.innerWidth < minDesktopWidth || mqReduced.matches) {
-        el.style.setProperty(cssVar, '0')
+        setProgress(0)
         return
       }
       const rect = el.getBoundingClientRect()
-      const height = Math.max(rect.height, 1)
-      const isSticky = getComputedStyle(el).position === 'sticky'
-      const nextEl = el.nextElementSibling
-
-      const progress =
-        isSticky && nextEl
-          ? 1 - nextEl.getBoundingClientRect().top / height
-          : -rect.top / height
+      // Une section plus haute que le viewport peut fournir une progression
+      // complète de 0 à 1, même si son contenu interne est sticky.
+      const scrollDistance = Math.max(rect.height - window.innerHeight, 1)
+      const progress = -rect.top / scrollDistance
 
       const clamped = Math.min(1, Math.max(0, progress))
-      el.style.setProperty(cssVar, clamped.toFixed(4))
+      setProgress(clamped)
     }
 
     const onScrollOrResize = () => {

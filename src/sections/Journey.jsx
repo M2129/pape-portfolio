@@ -24,7 +24,7 @@ function Journey() {
         <Reveal>
           <SectionHeading
             id="journey-title"
-            eyebrow="Parcours"
+            eyebrow="04 · Parcours"
             title="Formation et expérience"
             intro="Les étapes qui ont construit mon profil de développeur."
           />

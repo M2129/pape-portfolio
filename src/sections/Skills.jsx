@@ -56,7 +56,7 @@ function Skills() {
       <div className="container">
         <div className="skills__header">
           <Reveal className="skills__heading-group">
-            <p className="eyebrow">03 · Compétences</p>
+            <p className="eyebrow">05 · Compétences</p>
             <h2 id="skills-title" className="skills__title">
               Stack <span className="editorial-serif skills__serif">technique</span>
             </h2>
@@ -68,13 +68,12 @@ function Skills() {
           {!loading && !error && skillCategories.length > 1 && (
             <div
               className="skills__tabs"
-              role="tablist"
+              role="group"
               aria-label="Filtrer par catégorie de compétences"
             >
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === 'all'}
+                aria-pressed={selectedCategory === 'all'}
                 className={`skills__tab ${selectedCategory === 'all' ? 'is-active' : ''}`}
                 onClick={() => setSelectedCategory('all')}
               >
@@ -85,8 +84,7 @@ function Skills() {
                 <button
                   key={cat.id}
                   type="button"
-                  role="tab"
-                  aria-selected={selectedCategory === String(cat.id)}
+                  aria-pressed={selectedCategory === String(cat.id)}
                   className={`skills__tab ${selectedCategory === String(cat.id) ? 'is-active' : ''}`}
                   onClick={() => setSelectedCategory(String(cat.id))}
                 >
