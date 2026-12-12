@@ -25,13 +25,15 @@ function isMissingTableError(error) {
 
 function mapPublicProject(row) {
   const storagePath = row.cover_media?.storage_path
+  const fallbackCover =
+    staticProjects.find((p) => p.id === (row.slug || row.id))?.image ?? null
   return {
     id: row.id,
     name: row.name,
     description: row.description,
     technologies: Array.isArray(row.technologies) ? row.technologies : [],
     status: row.status ?? null,
-    image: storagePath ? getProfilePhotoPublicUrl(storagePath) : null,
+    image: storagePath ? getProfilePhotoPublicUrl(storagePath) : fallbackCover,
     demoUrl: row.demo_url ?? null,
     repoUrl: row.repo_url ?? null,
   }

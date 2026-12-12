@@ -6,7 +6,15 @@ import Reveal from './Reveal'
 import '../styles/projects.css'
 
 function ProjectCard({ project, index }) {
-  const { name, description, technologies = [], status, image, demoUrl, repoUrl } = project
+  const {
+    name,
+    description,
+    technologies = [],
+    status,
+    image,
+    demoUrl,
+    repoUrl,
+  } = project
   const [imageError, setImageError] = useState(false)
   const number = String(index + 1).padStart(2, '0')
   const showImage = Boolean(image) && !imageError

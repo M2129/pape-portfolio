@@ -1,3 +1,8 @@
+import dLearningCover from '../assets/images/covers/d-learning.webp'
+import reservationSallesCover from '../assets/images/covers/reservation-salles.webp'
+import rosePayCover from '../assets/images/covers/rose-pay.webp'
+import yoonCovoiturageCover from '../assets/images/covers/yoon-covoiturage.webp'
+
 // Projets présentés. Pour en ajouter un, ajouter simplement une entrée à ce tableau.
 //
 // - `status`  : texte affiché en pastille (ex. « En cours »). `null` = rien n'est affiché.
@@ -12,19 +17,27 @@ export const projects = [
       'Application de portefeuille numérique permettant les dépôts, retraits et transferts entre utilisateurs.',
     technologies: ['Laravel', 'Vue.js'],
     status: null,
-    image: null,
+    image: rosePayCover,
     demoUrl: null,
     repoUrl: null,
   },
   {
     id: 'cours-en-ligne',
-    name: 'Application de cours en ligne',
+    name: 'D-Learning',
     description:
-      "Backend d'une plateforme de formation en ligne avec authentification et gestion des utilisateurs.",
-    technologies: ['Node.js', 'TypeScript', 'Express', 'MySQL'],
+      'Plateforme Full-stack de formation en ligne intégrant la gestion des cours, les inscriptions, le suivi de progression et les sessions de visioconférence en direct.',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'Sequelize',
+      'MySQL',
+      'LiveKit',
+    ],
     status: null,
-    image: null,
-    demoUrl: null,
+    image: dLearningCover,
+    demoUrl: 'https://dlearning-frontend.vercel.app/',
     repoUrl: null,
   },
   {
@@ -33,7 +46,7 @@ export const projects = [
     description: 'Application de gestion et réservation de salles.',
     technologies: ['Laravel', 'MySQL', 'Docker'],
     status: null,
-    image: null,
+    image: reservationSallesCover,
     demoUrl: null,
     repoUrl: null,
   },
@@ -43,7 +56,7 @@ export const projects = [
     description: 'Application de covoiturage.',
     technologies: ['PHP', 'JavaScript', 'Tailwind CSS'],
     status: null,
-    image: null,
+    image: yoonCovoiturageCover,
     demoUrl: null,
     repoUrl: null,
   },
