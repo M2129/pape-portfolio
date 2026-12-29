@@ -78,7 +78,7 @@ function SkillCard({ index, name, icon, status, relatedProjects = [] }) {
         </span>
         {iconSrc && iconSrc !== failedIcon ? (
           <img
-            className="skill-row__icon"
+            className={normalizedName === 'github' ? 'skill-row__icon skill-row__icon--github' : 'skill-row__icon'}
             src={iconSrc}
             alt=""
             loading="lazy"
