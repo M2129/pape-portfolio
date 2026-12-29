@@ -1,4 +1,4 @@
-import { createElement } from 'react'
+import { createElement, useState } from 'react'
 import {
   ArrowUpRight,
   BookOpen,
@@ -49,8 +49,26 @@ const fallbackIcons = new Map([
   ['développement assisté par agents ia', Bot],
 ].map(([name, Icon]) => [name, createElement(Icon, fallbackIconProps)]))
 
+const devicon = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons'
+const brandIcons = new Map(
+  [
+    ['tailwind css', 'tailwindcss'],
+    ['express', 'express'],
+    ['sequelize', 'sequelize'],
+    ['swagger ui', 'swagger'],
+    ['dart', 'dart'],
+    ['flutter', 'flutter'],
+    ['vercel', 'vercel'],
+    ['supabase', 'supabase'],
+  ].map(([name, slug]) => [name, `${devicon}/${slug}/${slug}-original.svg`]),
+)
+brandIcons.set('render', 'https://cdn.simpleicons.org/render/46E3B7')
+
 function SkillCard({ index, name, icon, status, relatedProjects = [] }) {
-  const fallbackIcon = fallbackIcons.get(name.trim().toLowerCase()) ?? defaultIcon
+  const normalizedName = name.trim().toLowerCase()
+  const [failedIcon, setFailedIcon] = useState(null)
+  const iconSrc = icon || brandIcons.get(normalizedName)
+  const fallbackIcon = fallbackIcons.get(normalizedName) ?? defaultIcon
 
   return (
     <li className="skill-row">
@@ -58,8 +76,14 @@ function SkillCard({ index, name, icon, status, relatedProjects = [] }) {
         <span className="skill-row__index" aria-hidden="true">
           {String(index).padStart(2, '0')}
         </span>
-        {icon ? (
-          <img className="skill-row__icon" src={icon} alt="" loading="lazy" />
+        {iconSrc && iconSrc !== failedIcon ? (
+          <img
+            className="skill-row__icon"
+            src={iconSrc}
+            alt=""
+            loading="lazy"
+            onError={() => setFailedIcon(iconSrc)}
+          />
         ) : fallbackIcon}
         <span className="skill-row__name">{name}</span>
       </div>
