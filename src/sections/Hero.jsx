@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, Download } from 'lucide-react'
-import heroPortrait from '../assets/images/pape-hero-portrait.png'
+import heroPortrait from '../assets/images/pape-portrait-cutout.png'
 import Button from '../components/Button'
+import HeroRole from '../components/HeroRole'
 import { site } from '../data/site'
 import { usePublicSectionData } from '../hooks/usePublicSectionData'
 import { useScrollStackProgress } from '../hooks/useScrollStackProgress'
@@ -17,6 +18,7 @@ function Hero() {
   const { items: cv } = usePublicSectionData(fetchPublicCv, null)
   const [downloadingCv, setDownloadingCv] = useState(false)
   const [cvError, setCvError] = useState('')
+  const [roleMode, setRoleMode] = useState(0)
   const [ready, setReady] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -27,6 +29,19 @@ function Hero() {
     const frame = requestAnimationFrame(() => setReady(true))
     return () => cancelAnimationFrame(frame)
   }, [])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const timer = window.setInterval(() => {
+      const stage = heroRef.current?.querySelector('.hero__stage')
+      if (media.matches || document.hidden || !stage) return
+      const bounds = stage.getBoundingClientRect()
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+        setRoleMode(current => (current + 1) % 2)
+      }
+    }, 3500)
+    return () => window.clearInterval(timer)
+  }, [roleMode])
 
   const handleDownloadCv = async () => {
     if (!cv?.storagePath || downloadingCv) return
@@ -66,7 +81,7 @@ function Hero() {
     <section
       id="accueil"
       ref={heroRef}
-      className={`hero hero--portrait section--dark ${ready ? 'is-ready' : ''}`}
+      className={`hero hero--portrait hero--layered section--dark ${ready ? 'is-ready' : ''}`}
       aria-labelledby="hero-title"
     >
       <div className="hero__stage">
@@ -78,13 +93,12 @@ function Hero() {
         />
 
         <div className="hero__visual" aria-hidden="true">
-          <img
-            className="hero__backdrop"
-            src={heroPortrait}
-            alt=""
-            fetchPriority="high"
-          />
+          <div className="hero__backdrop" />
         </div>
+
+        <HeroRole active={roleMode} />
+        <img className="hero__person" src={heroPortrait} alt="" aria-hidden="true" fetchPriority="high" />
+        <HeroRole active={roleMode} outlined />
 
         <div className="hero__identity container">
           <div className="hero__badges hero__stagger" style={{ '--hero-delay': '30ms' }}>
@@ -106,11 +120,12 @@ function Hero() {
           </p>
 
           <div className="hero__actions hero__stagger" style={{ '--hero-delay': '270ms' }}>
-            <Button href="#projets" icon={ArrowRight}>
+            <Button animated href="#projets" icon={ArrowRight}>
               Découvrir mes projets
             </Button>
             {cv && (
               <Button
+                animated
                 variant="outline"
                 icon={Download}
                 onClick={handleDownloadCv}
@@ -148,6 +163,10 @@ function Hero() {
         </div>
 
         <div className="hero__bottom container hero__stagger" style={{ '--hero-delay': '360ms' }}>
+          <div className="hero__role-controls" role="group" aria-label="Choisir le texte du hero">
+            <button type="button" aria-pressed={roleMode === 0} onClick={() => setRoleMode(0)}>Full-stack</button>
+            <button type="button" aria-pressed={roleMode === 1} onClick={() => setRoleMode(1)}>Web &amp; Mobile</button>
+          </div>
           <a className="hero__scroll" href="#intro">
             <span>Explorer</span>
             <ArrowDown size={15} aria-hidden="true" />

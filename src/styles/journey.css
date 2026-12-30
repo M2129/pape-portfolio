@@ -102,7 +102,7 @@
   color: #ccc9c0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .journey__groups {
     grid-template-columns: minmax(0, 1fr);
   }

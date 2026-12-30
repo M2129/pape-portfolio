@@ -3,6 +3,7 @@ import { Code, ExternalLink } from 'lucide-react'
 import Button from './Button'
 import ProjectArtwork from './ProjectArtwork'
 import Reveal from './Reveal'
+import { projectAnchor } from '../utils/portfolioLinks'
 import '../styles/projects.css'
 
 function ProjectCard({ project, index }) {
@@ -21,7 +22,7 @@ function ProjectCard({ project, index }) {
   const isReverse = index % 2 === 1
   const rowClassName = `project-row ${isReverse ? 'project-row--reverse' : ''}`
   const stackStyle = {
-    '--project-stack-top': `${(index * 1.1).toFixed(2)}rem`,
+    '--project-stack-top': `${Math.min(index * 0.45, 2).toFixed(2)}rem`,
     '--project-stack-index': index + 10,
   }
 
@@ -63,12 +64,13 @@ function ProjectCard({ project, index }) {
         {(demoUrl || repoUrl) && (
           <div className="project-row__actions">
             {demoUrl && (
-              <Button href={demoUrl} icon={ExternalLink} aria-label={`Voir le projet ${name}`}>
+              <Button animated href={demoUrl} icon={ExternalLink} aria-label={`Voir le projet ${name}`}>
                 Voir le projet
               </Button>
             )}
             {repoUrl && (
               <Button
+                animated
                 href={repoUrl}
                 variant="outline"
                 icon={Code}
@@ -84,7 +86,10 @@ function ProjectCard({ project, index }) {
   )
 
   return (
-    <article className="project-stack__item" style={stackStyle}>
+    <>
+    <div id={projectAnchor(project)} className="project-scene__anchor" aria-hidden="true" />
+    <article className="project-stack__item" style={stackStyle} aria-label={name}>
+      <span className="project-folder__tab" aria-hidden="true">Dossier {number} · {name}</span>
       <Reveal
         as="div"
         variant="fade-up"
@@ -94,6 +99,7 @@ function ProjectCard({ project, index }) {
         {content}
       </Reveal>
     </article>
+    </>
   )
 }
 

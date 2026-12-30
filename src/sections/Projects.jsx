@@ -1,14 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CircleAlert, LoaderCircle } from 'lucide-react'
-import ProjectCard from '../components/ProjectCard'
+import ProjectScene from '../components/ProjectScene'
 import Reveal from '../components/Reveal'
 import { usePublicSectionData } from '../hooks/usePublicSectionData'
 import { fetchPublicProjects } from '../services/publicPortfolio'
+import { projectAnchor } from '../utils/portfolioLinks'
 import '../styles/projects.css'
-
-function projectKey(project, index) {
-  return String(project.id ?? project.name ?? index)
-}
 
 function Projects() {
   const { items: projects, loading, error, retry } = usePublicSectionData(
@@ -16,6 +13,31 @@ function Projects() {
     [],
   )
   const [selectedTech, setSelectedTech] = useState('all')
+
+  useEffect(() => {
+    let frame = 0
+    const showLinkedProject = (anchor = window.location.hash.slice(1)) => {
+      const target = projects.find(project => projectAnchor(project) === anchor)
+      if (!target) return
+      setSelectedTech(current => current === 'all' || (target.technologies ?? []).includes(current) ? current : 'all')
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }))
+    }
+    const onHashChange = () => showLinkedProject()
+    const onProjectLink = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target.closest?.('a[href^="#projet-"]')
+      if (link) showLinkedProject(link.getAttribute('href').slice(1))
+    }
+    window.addEventListener('hashchange', onHashChange)
+    document.addEventListener('click', onProjectLink)
+    if (window.location.hash.startsWith('#projet-')) showLinkedProject()
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', onHashChange)
+      document.removeEventListener('click', onProjectLink)
+    }
+  }, [projects])
 
   const filterTags = useMemo(() => {
     const counts = new Map()
@@ -104,19 +126,7 @@ function Projects() {
           </div>
         ) : (
           <div className="projects__catalogue">
-            <div className="projects__catalogue-header">
-              <p className="eyebrow">Scroll stack</p>
-              <p>Les cartes s&apos;empilent au défilement</p>
-            </div>
-            <div className="projects__showcase projects__showcase--stack">
-              {visibleProjects.map((project, index) => (
-                <ProjectCard
-                  key={projectKey(project, index)}
-                  project={project}
-                  index={index}
-                />
-              ))}
-            </div>
+            <ProjectScene projects={visibleProjects} />
           </div>
         )}
       </div>

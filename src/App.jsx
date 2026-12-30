@@ -1,5 +1,8 @@
+import { useRef } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Footer from './components/Footer'
+import ChapterBridge from './components/ChapterBridge'
+import PortfolioCursor from './components/PortfolioCursor'
 import Header from './components/Header'
 import Marquee from './components/Marquee'
 import ProtectedAdminRoute from './components/ProtectedAdminRoute'
@@ -21,10 +24,17 @@ import Method from './sections/Method'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
 import './App.css'
+import './styles/scenes.css'
+import './styles/hero-journey.css'
+import './styles/skill-wheel.css'
+import { usePortfolioMotion } from './hooks/usePortfolioMotion'
 
 function PublicPortfolio() {
+  const portfolioRef = useRef(null)
+  usePortfolioMotion(portfolioRef)
   return (
-    <>
+    <div className="portfolio" ref={portfolioRef}>
+      <PortfolioCursor portfolioRef={portfolioRef} />
       <a className="skip-link" href="#contenu">Aller au contenu</a>
       <Header />
       <SectionRail />
@@ -48,6 +58,7 @@ function PublicPortfolio() {
           label="Domaines de création"
         />
         <Projects />
+        <ChapterBridge />
         <About />
         <Method />
         <Journey />
@@ -72,11 +83,12 @@ function PublicPortfolio() {
           direction="left"
           speed="medium"
           label="Approche"
+          showPause={false}
         />
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
 

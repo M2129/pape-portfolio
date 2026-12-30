@@ -10,9 +10,6 @@ const VALID_VARIANTS = new Set([
   'reveal-blur',
 ])
 
-// Fait apparaître son contenu avec une variante éditoriale quand il entre dans l'écran.
-// Un élément déjà dépassé (saut vers une ancre située plus bas) est aussi révélé,
-// pour qu'aucun contenu ne reste invisible au retour en arrière.
 function Reveal({
   as: Tag = 'div',
   variant = 'fade-up',
@@ -32,31 +29,36 @@ function Reveal({
     if (!el || typeof IntersectionObserver === 'undefined') return undefined
 
     let frame = 0
-    const stop = () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', onScroll)
-      cancelAnimationFrame(frame)
-    }
-    const show = () => {
-      setVisible(true)
-      stop()
+    const checkPosition = () => {
+      frame = 0
+      const bounds = el.getBoundingClientRect()
+      if (el.contains(document.activeElement) || bounds.bottom < 0) {
+        setVisible(true)
+      } else if (bounds.top >= window.innerHeight) {
+        setVisible(false)
+      }
     }
     const onScroll = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        if (el.getBoundingClientRect().bottom < 0) show()
-      })
+      if (!frame) frame = requestAnimationFrame(checkPosition)
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) show()
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0 || el.contains(document.activeElement)) {
+          setVisible(true)
+        } else if (entry.boundingClientRect.top >= window.innerHeight) {
+          setVisible(false)
+        }
       },
-      { threshold: 0.12 },
+      { threshold: [0, 0.12] },
     )
 
     observer.observe(el)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return stop
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [])
 
   const mergedStyle = {

@@ -2,6 +2,7 @@ import { CircleAlert, GraduationCap, LoaderCircle, Wrench } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import TimelineItem from '../components/TimelineItem'
+import JourneyScene from '../components/JourneyScene'
 import { usePublicSectionData } from '../hooks/usePublicSectionData'
 import { fetchPublicJourney } from '../services/publicPortfolio'
 import '../styles/journey.css'
@@ -48,9 +49,11 @@ function Journey() {
             <span>Aucune étape de parcours publiée pour le moment.</span>
           </div>
         ) : (
-          <div className="journey__groups">
+          <>
+          <JourneyScene groups={visibleGroups} />
+          <div className="journey__groups journey__groups--mobile">
             {visibleGroups.map((group, index) => {
-              const Icon = icons[group.icon]
+              const Icon = icons[group.icon] ?? Wrench
               return (
                 <Reveal
                   as="section"
@@ -76,6 +79,7 @@ function Journey() {
               )
             })}
           </div>
+          </>
         )}
       </div>
     </section>

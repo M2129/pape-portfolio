@@ -75,7 +75,7 @@ function Header() {
   }, [menuOpen])
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1025px)')
+    const mq = window.matchMedia('(min-width: 901px)')
     const onChange = (e) => e.matches && setMenuOpen(false)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)

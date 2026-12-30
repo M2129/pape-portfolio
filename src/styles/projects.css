@@ -326,7 +326,7 @@
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .project-row {
     grid-template-columns: 1fr;
     gap: 1.75rem;

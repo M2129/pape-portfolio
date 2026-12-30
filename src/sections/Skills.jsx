@@ -2,18 +2,14 @@ import { useMemo, useState } from 'react'
 import { CircleAlert, LoaderCircle } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SkillCard from '../components/SkillCard'
+import SkillOrbit from '../components/SkillOrbit'
+import { normalizeTechName } from '../utils/portfolioLinks'
 import { usePublicSectionData } from '../hooks/usePublicSectionData'
 import {
   fetchPublicProjects,
   fetchPublicSkillCategories,
 } from '../services/publicPortfolio'
 import '../styles/skills.css'
-
-function normalizeTechName(value) {
-  return String(value || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '')
-}
 
 function Skills() {
   const { items: skillCategories, loading, error, retry } = usePublicSectionData(
@@ -114,6 +110,8 @@ function Skills() {
             <span>Aucune compétence publiée pour le moment.</span>
           </div>
         ) : (
+          <>
+          <SkillOrbit key={selectedCategory} categories={visibleCategories} projects={projects} />
           <div className="skills__groups">
             {visibleCategories.map((category, catIdx) => {
               const items = category.items ?? []
@@ -151,6 +149,7 @@ function Skills() {
               )
             })}
           </div>
+          </>
         )}
       </div>
     </section>

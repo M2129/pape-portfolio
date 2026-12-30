@@ -24,7 +24,12 @@ function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <p className="footer__name">{site.name}</p>
+            <p className="footer__name">
+              <span className="visually-hidden">{site.name}</span>
+              <span aria-hidden="true">{site.name.split(' ').map((word, wordIndex) => (
+                <span className="footer__word" key={wordIndex}>{Array.from(word).map((character, index) => <span className="footer__letter" key={index}>{character}</span>)}{' '}</span>
+              ))}</span>
+            </p>
             <p className="footer__role">{site.role} · {site.location}</p>
           </div>
 

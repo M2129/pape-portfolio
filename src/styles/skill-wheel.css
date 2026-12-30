@@ -1,0 +1,44 @@
+.portfolio .skill-explorer { margin-block: 1rem 5rem; }
+.portfolio .skills-orbit { position: relative; display: grid; place-items: center; width: 100%; height: clamp(34rem, 48vw, 44rem); margin: 0 auto 1rem; border-radius: 0; background: transparent; }
+.portfolio .skills-orbit::before { display: none; }
+.skills-orbit__wheel { position: absolute; width: min(32vw, 28rem); aspect-ratio: 1; border: 1px dotted var(--border-strong); border-radius: 50%; transform: rotate(var(--orbit-turn, 0deg)); pointer-events: none; }
+.skills-orbit__tick { position: absolute; inset: 0; transform: rotate(var(--tick-angle)); }
+.skills-orbit__tick::before { content: ''; position: absolute; left: 50%; top: -2px; width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); }
+.skills-orbit__tick.is-major::before { top: -5px; width: 9px; height: 9px; background: var(--text-primary); }
+.skills-orbit__tick.is-major::after { content: ''; position: absolute; left: calc(50% + 1px); top: 8px; width: 1px; height: 9%; background: linear-gradient(var(--border-strong), transparent); }
+.portfolio .skills-orbit__center { z-index: 2; top: 50%; left: 50%; display: block; width: min(23vw, 20rem); max-height: 65%; overflow-y: auto; padding: 0.5rem; transform: translate(-50%, -50%); border: 0; background: transparent; font: var(--text-sm)/1.4 var(--font-body); }
+.skills-orbit__summary { font: 500 clamp(1.25rem, 2.2vw, 2rem)/1.1 var(--font-display); letter-spacing: -0.04em; }
+.skills-orbit__center h3 { font-size: clamp(1.5rem, 2.2vw, 2.2rem); margin: 0.5rem 0; }
+.skills-orbit__center .skill-detail__icon { width: 3.5rem; height: 3.5rem; margin: 0 auto 0.5rem; background: transparent; }
+.skills-orbit__center .skill-detail__icon img, .skills-orbit__center .skill-detail__icon svg { width: 100%; height: 100%; object-fit: contain; }
+.skills-orbit__choices { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 0.25rem; pointer-events: none; }
+.portfolio .skills-orbit__item { position: static; grid-column: var(--skill-column); grid-row: var(--skill-row); justify-self: center; align-self: center; display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; width: min(100%, 8rem); min-width: 0; min-height: 5.5rem; padding: 0.4rem; border: 0; border-radius: 1rem; background: transparent; box-shadow: none; backdrop-filter: none; color: var(--text-primary); transform: none; transition: opacity 250ms, filter 250ms; pointer-events: auto; }
+.portfolio .skills-orbit__item:hover, .portfolio .skills-orbit__item[aria-pressed='true'] { background: transparent; color: var(--text-primary); box-shadow: none; }
+.portfolio .skills-orbit.has-selection .skills-orbit__item:not([data-active='true']) { opacity: 0.28; filter: grayscale(1); }
+.portfolio .skills-orbit__item:focus-visible { outline: 2px solid var(--text-accent); outline-offset: 2px; opacity: 1 !important; filter: none !important; }
+.skills-orbit__logo { display: grid; place-items: center; width: clamp(2.4rem, 4vw, 3.5rem); height: clamp(2.4rem, 4vw, 3.5rem); color: var(--text-accent); }
+.skills-orbit__logo img, .skills-orbit__logo svg { width: 100%; height: 100%; object-fit: contain; }
+html:not([data-theme='dark']) .skill-icon--github { filter: brightness(0); }
+.skills-orbit__name { font: var(--text-xs)/1.25 var(--font-body); overflow-wrap: anywhere; }
+.portfolio .skills__header { align-items: center; flex-direction: column; text-align: center; margin-bottom: 2rem; }
+.skills__heading-group { justify-items: center; }
+.skills__tabs { justify-content: center; }
+
+@media (max-width: 900px) {
+  .portfolio .skills-orbit { display: flex; flex-direction: column; height: auto; gap: 1.5rem; }
+  .skills-orbit__wheel { position: absolute; width: min(70vw, 20rem); top: 0; }
+  .portfolio .skills-orbit__center { position: relative; top: auto; left: auto; order: 0; display: grid; align-content: center; width: min(70vw, 20rem); height: min(70vw, 20rem); max-height: none; padding: 2rem; transform: none; border: 0; border-radius: 50%; background: transparent; }
+  .skills-orbit__choices { position: static; order: 1; display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; gap: 0.5rem; }
+  .portfolio .skills-orbit__item { grid-column: auto; grid-row: auto; width: 100%; min-height: 5.5rem; padding: 0.4rem; }
+  .skills-orbit__logo { width: 2.6rem; height: 2.6rem; }
+  .skills-orbit__center h3 { font-size: 1.5rem; }
+}
+
+@media (max-width: 400px) {
+  .skills-orbit__choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-orbit__wheel { transform: none; }
+  .portfolio .skills-orbit__item { transition: none; }
+}

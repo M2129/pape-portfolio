@@ -259,7 +259,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   .header--compact {
     padding: 0.5rem 0.75rem 0;
   }

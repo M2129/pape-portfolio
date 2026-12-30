@@ -7,7 +7,7 @@ export function useScrollStackProgress(
   {
     enabled = true,
     cssVar = '--stack-p',
-    minDesktopWidth = 1025,
+    minDesktopWidth = 901,
   } = {},
 ) {
   useEffect(() => {
@@ -17,12 +17,12 @@ export function useScrollStackProgress(
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const setProgress = (progress) => {
       el.style.setProperty(cssVar, progress.toFixed(4))
-      el.style.setProperty('--stack-visual-scale', (1 + progress * 0.045).toFixed(4))
-      el.style.setProperty('--stack-visual-y', `${(-progress * 18).toFixed(2)}px`)
+      el.style.setProperty('--stack-visual-scale', (1 + progress * 0.16).toFixed(4))
+      el.style.setProperty('--stack-visual-y', `${(-progress * 64).toFixed(2)}px`)
       el.style.setProperty('--stack-visual-opacity', `${(1 - progress * 0.14).toFixed(4)}`)
     }
 
-    if (!enabled || mqReduced.matches) {
+    if (!enabled) {
       setProgress(0)
       return undefined
     }
