@@ -86,26 +86,6 @@
   transform: translateY(-50%);
 }
 
-.portfolio .marquee__pause {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 0.25rem;
-  z-index: 1;
-  min-height: 44px;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--surface-glass-strong);
-  color: var(--text-primary);
-  backdrop-filter: blur(12px);
-  cursor: pointer;
-  font-size: var(--text-xs);
-}
-
-.portfolio .marquee {
-  padding-bottom: 3.5rem;
-}
-
 .portfolio .skills-orbit {
   position: relative;
   width: min(100%, 48rem);
@@ -298,7 +278,6 @@
   }
 
   .portfolio .marquee { padding-bottom: 1.5rem; }
-  .portfolio .marquee__pause,
   .portfolio .marquee__group[aria-hidden] { display: none; }
   .portfolio .marquee__track { width: auto; transform: none; }
   .portfolio .marquee__group { flex-wrap: wrap; gap: 1rem; padding-inline: var(--gutter); }

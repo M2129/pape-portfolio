@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import '../styles/marquee.css'
 
 function Marquee({
@@ -8,9 +7,7 @@ function Marquee({
   speed = 'slow',
   size = 'md',
   label,
-  showPause = true,
 }) {
-  const [paused, setPaused] = useState(false)
   if (!items.length) return null
 
   const renderItems = (prefix) =>
@@ -29,10 +26,7 @@ function Marquee({
       role={label ? 'region' : undefined}
       aria-label={label}
     >
-      {showPause && <button className="marquee__pause" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? 'Reprendre' : 'Pause'}<span className="visually-hidden"> le défilement : {label}</span>
-      </button>}
-      <div className="marquee__track" style={{ animationPlayState: paused ? 'paused' : undefined }}>
+      <div className="marquee__track">
         <div className="marquee__group">{renderItems('a')}</div>
         <div className="marquee__group" aria-hidden="true">
           {renderItems('b')}

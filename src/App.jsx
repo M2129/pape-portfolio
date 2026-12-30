@@ -83,7 +83,6 @@ function PublicPortfolio() {
           direction="left"
           speed="medium"
           label="Approche"
-          showPause={false}
         />
         <Contact />
       </main>
